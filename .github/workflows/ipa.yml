@@ -1,0 +1,48 @@
+name: IPA
+
+on:
+  push:
+    paths:
+      - "TelenetRemote/**"
+      - "project.yml"
+      - ".github/workflows/ipa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Build Release for iPhone (unsigned)
+        run: |
+          xcodebuild -project TelenetRemote.xcodeproj -scheme TelenetRemote \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build -quiet
+      - name: Package IPA
+        run: |
+          mkdir -p Payload dist
+          cp -R build/Build/Products/Release-iphoneos/TelenetRemote.app Payload/
+          zip -qry dist/TelenetRemote.ipa Payload
+          ls -la dist
+          unzip -l dist/TelenetRemote.ipa | tail -3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TelenetRemote-ipa
+          path: dist/TelenetRemote.ipa
+      - name: Commit IPA
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f dist/TelenetRemote.ipa
+          git commit -m "IPA bijwerken [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
