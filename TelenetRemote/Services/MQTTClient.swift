@@ -3,7 +3,7 @@ import Foundation
 /// Minimale MQTT 3.1.1-client over WebSockets, zonder externe afhankelijkheden.
 /// Ondersteunt wat een afstandsbediening nodig heeft: CONNECT, SUBSCRIBE,
 /// PUBLISH (QoS 0 uitgaand, QoS 0/1/2 inkomend) en keep-alive pings.
-final class MQTTClient: NSObject, URLSessionWebSocketDelegate {
+final class MQTTClient {
     enum State: Equatable {
         case disconnected
         case connecting
@@ -22,8 +22,7 @@ final class MQTTClient: NSObject, URLSessionWebSocketDelegate {
     private let keepAlive: UInt16 = 30
 
     private let queue = DispatchQueue(label: "be.telenetremote.mqtt")
-    private var session: URLSession!
-    private var task: URLSessionWebSocketTask?
+    private var socket: WebSocketConnection?
     private var buffer = Data()
     private var pingTimer: DispatchSourceTimer?
     private var nextPacketId: UInt16 = 1
@@ -40,11 +39,6 @@ final class MQTTClient: NSObject, URLSessionWebSocketDelegate {
         self.clientId = clientId
         self.username = username
         self.password = password
-        super.init()
-        let delegateQueue = OperationQueue()
-        delegateQueue.underlyingQueue = queue
-        delegateQueue.maxConcurrentOperationCount = 1
-        session = URLSession(configuration: .default, delegate: self, delegateQueue: delegateQueue)
     }
 
     static func randomClientId(length: Int = 10) -> String {
@@ -59,11 +53,21 @@ final class MQTTClient: NSObject, URLSessionWebSocketDelegate {
             guard state != .connecting, state != .connected else { return }
             state = .connecting
             buffer.removeAll()
-            let task = session.webSocketTask(with: url, protocols: ["mqtt"])
-            task.maximumMessageSize = 4 * 1024 * 1024
-            self.task = task
-            task.resume()
-            receive(on: task)
+            let socket = WebSocketConnection(url: url, protocols: ["mqtt"], queue: queue)
+            socket.onEvent = { [weak self, weak socket] event in
+                guard let self, let socket, socket === self.socket else { return }
+                switch event {
+                case .open:
+                    self.sendConnect()
+                case .data(let data):
+                    self.buffer.append(data)
+                    self.processBuffer()
+                case .closed(let reason):
+                    self.teardown(.failed(reason))
+                }
+            }
+            self.socket = socket
+            socket.start()
         }
     }
 
@@ -71,7 +75,6 @@ final class MQTTClient: NSObject, URLSessionWebSocketDelegate {
         queue.async { [self] in
             if state == .connected { send(Data([0xE0, 0x00])) } // DISCONNECT
             teardown(.disconnected)
-            session.finishTasksAndInvalidate() // geeft de delegate (self) vrij
         }
     }
 
@@ -106,53 +109,15 @@ final class MQTTClient: NSObject, URLSessionWebSocketDelegate {
         }
     }
 
-    // MARK: - WebSocket delegate
-
-    func urlSession(_ session: URLSession, webSocketTask: URLSessionWebSocketTask, didOpenWithProtocol protocol: String?) {
-        guard webSocketTask === task else { return }
-        sendConnect()
-    }
-
-    func urlSession(_ session: URLSession, webSocketTask: URLSessionWebSocketTask,
-                    didCloseWith closeCode: URLSessionWebSocketTask.CloseCode, reason: Data?) {
-        guard webSocketTask === task else { return }
-        teardown(.failed("Verbinding gesloten (\(closeCode.rawValue))"))
-    }
-
-    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
-        guard task === self.task, let error else { return }
-        teardown(.failed(error.localizedDescription))
-    }
-
     // MARK: - Intern
 
     private func teardown(_ newState: State) {
         pingTimer?.cancel()
         pingTimer = nil
-        task?.cancel(with: .normalClosure, reason: nil)
-        task = nil
+        socket?.cancel()
+        socket = nil
         buffer.removeAll()
         if state != newState { state = newState }
-    }
-
-    private func receive(on task: URLSessionWebSocketTask) {
-        task.receive { [weak self] result in
-            guard let self, task === self.task else { return }
-            switch result {
-            case .success(.data(let data)):
-                self.buffer.append(data)
-                self.processBuffer()
-                self.receive(on: task)
-            case .success(.string(let text)):
-                self.buffer.append(Data(text.utf8))
-                self.processBuffer()
-                self.receive(on: task)
-            case .success:
-                self.receive(on: task)
-            case .failure(let error):
-                self.teardown(.failed(error.localizedDescription))
-            }
-        }
     }
 
     private func sendConnect() {
@@ -196,9 +161,7 @@ final class MQTTClient: NSObject, URLSessionWebSocketDelegate {
     }
 
     private func send(_ data: Data) {
-        task?.send(.data(data)) { [weak self] error in
-            if let error { self?.queue.async { self?.teardown(.failed(error.localizedDescription)) } }
-        }
+        socket?.send(data)
     }
 
     /// Haalt volledige MQTT-pakketten uit de buffer (een WS-frame kan er meerdere of een deel bevatten).

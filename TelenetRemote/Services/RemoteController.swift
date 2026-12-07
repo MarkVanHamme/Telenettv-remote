@@ -147,15 +147,23 @@ final class RemoteController: ObservableObject {
             "\(hh)/\(mqtt.clientId)",
             "\(hh)/+/status",
         ])
-        // Meld deze app aan als "HGO"-client (zoals de Telenet TV-app dat doet).
-        mqtt.publish("\(hh)/\(mqtt.clientId)/status", json: [
-            "source": mqtt.clientId,
-            "state": BoxPowerState.running.rawValue,
-            "deviceType": "HGO",
-        ])
-        // Geen getUiStatus naar boxen die niet aan staan: de broker verbreekt dan de
-        // verbinding. Zodra een box via `/status` meldt dat hij aan staat, vragen we het op.
-        boxes.filter { powerStates[$0.id] == .running }.forEach { requestUiStatus($0.id) }
+        // Na het abonneren stuurt de broker meteen alle bewaarde statusberichten door.
+        // Publiceren we tegelijk iets (waarvan we de echo terugkrijgen), dan schrijft de
+        // broker die twee stromen door elkaar en raakt de WebSocket-framing corrupt. Wacht
+        // daarom tot de bewaarde berichten binnen zijn voor we ons aanmelden.
+        Task { [weak self, weak mqtt] in
+            try? await Task.sleep(for: .milliseconds(1500))
+            guard let self, let mqtt, mqtt === self.mqtt, self.mqttConnected else { return }
+            // Meld deze app aan als "HGO"-client (zoals de Telenet TV-app dat doet).
+            mqtt.publish("\(hh)/\(mqtt.clientId)/status", json: [
+                "source": mqtt.clientId,
+                "state": BoxPowerState.running.rawValue,
+                "deviceType": "HGO",
+            ])
+            // Geen getUiStatus naar boxen die niet aan staan; zodra een box via `/status`
+            // meldt dat hij aan staat, vragen we het op.
+            self.boxes.filter { self.powerStates[$0.id] == .running }.forEach { self.requestUiStatus($0.id) }
+        }
     }
 
     private func scheduleReconnect() {
