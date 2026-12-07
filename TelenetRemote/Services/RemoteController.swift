@@ -23,6 +23,8 @@ final class RemoteController: ObservableObject {
     @Published var powerStates: [String: BoxPowerState] = [:]
     @Published var nowPlaying: [String: NowPlaying] = [:]
     @Published var channels: [Channel] = []
+    /// Programmagids per zender-ID, gesorteerd op begintijd.
+    @Published private(set) var programs: [String: [EPGProgram]] = [:]
     @Published var mqttConnected = false
     /// Toont uitleg wanneer je de aan/uit-toets gebruikt terwijl de box offline is.
     @Published var showOfflinePowerNotice = false
@@ -34,6 +36,10 @@ final class RemoteController: ObservableObject {
     private var householdId = ""
     private var reconnectAttempts = 0
     private var reconnectTask: Task<Void, Never>?
+    private var epgLanguage = "nl"
+    private var loadedEPGSegments: Set<Date> = []
+    private var loadingEPGSegments: Set<Date> = []
+    private var epgTimer: Task<Void, Never>?
 
     var selectedBox: SetTopBox? { boxes.first { $0.id == selectedBoxId } }
     var selectedPowerState: BoxPowerState { selectedBoxId.flatMap { powerStates[$0] } ?? .unknown }
@@ -64,6 +70,9 @@ final class RemoteController: ObservableObject {
 
     func logout() {
         reconnectTask?.cancel()
+        epgTimer?.cancel()
+        programs = [:]
+        loadedEPGSegments = []
         mqtt?.disconnect()
         mqtt = nil
         Task { await api.logout() }
@@ -94,6 +103,8 @@ final class RemoteController: ObservableObject {
             if let city = customer.cityId {
                 channels = (try? await api.channels(cityId: city, language: customer.language)) ?? []
             }
+            epgLanguage = customer.language
+            startEPGUpdates()
         } catch HorizonError.invalidToken, HorizonError.notLoggedIn {
             HorizonAPI.storedRefreshToken = nil
             phase = .error("Je Telenet-sessie is verlopen of ongeldig. Meld je opnieuw aan.")
@@ -218,6 +229,63 @@ final class RemoteController: ObservableObject {
             "type": "CPE.getUiStatus",
             "source": mqtt.clientId,
         ])
+    }
+
+    // MARK: - Programmagids
+
+    /// Huidig en volgend programma op een zender.
+    func nowAndNext(channelId: String, at date: Date = Date()) -> (now: EPGProgram?, next: EPGProgram?) {
+        guard let list = programs[channelId] else { return (nil, nil) }
+        guard let index = list.firstIndex(where: { $0.end > date }) else { return (nil, nil) }
+        let candidate = list[index]
+        if candidate.start <= date {
+            return (candidate, index + 1 < list.count ? list[index + 1] : nil)
+        }
+        return (nil, candidate) // gat in de gids: nog niets bezig, wel iets straks
+    }
+
+    /// Laadt het huidige en het volgende blok van de gids en houdt die bij.
+    private func startEPGUpdates() {
+        epgTimer?.cancel()
+        epgTimer = Task { [weak self] in
+            while !Task.isCancelled {
+                self?.loadEPGIfNeeded()
+                try? await Task.sleep(for: .seconds(300))
+            }
+        }
+    }
+
+    private func loadEPGIfNeeded(at date: Date = Date()) {
+        let current = HorizonAPI.epgSegmentStart(for: date)
+        let segments = [current, current.addingTimeInterval(HorizonAPI.epgSegmentDuration)]
+        for segment in segments where !loadedEPGSegments.contains(segment) && !loadingEPGSegments.contains(segment) {
+            loadingEPGSegments.insert(segment)
+            Task { [weak self] in
+                guard let self else { return }
+                defer { self.loadingEPGSegments.remove(segment) }
+                do {
+                    let data = try await self.api.epgSegment(start: segment, language: self.epgLanguage)
+                    self.loadedEPGSegments.insert(segment)
+                    self.mergeEPG(data, now: date)
+                } catch {
+                    self.dlog("EPG-blok \(segment) laden mislukt: \(error)")
+                }
+            }
+        }
+    }
+
+    private func mergeEPG(_ data: [String: [EPGProgram]], now: Date) {
+        var updated = programs
+        let cutoff = now.addingTimeInterval(-3600) // oude programma's opruimen
+        for (channelId, list) in data {
+            var seen = Set<Date>()
+            updated[channelId] = ((updated[channelId] ?? []) + list)
+                .filter { $0.end > cutoff }
+                .sorted { $0.start < $1.start }
+                .filter { seen.insert($0.start).inserted }
+        }
+        loadedEPGSegments = loadedEPGSegments.filter { $0.addingTimeInterval(HorizonAPI.epgSegmentDuration) > cutoff }
+        programs = updated
     }
 
     // MARK: - Commando's

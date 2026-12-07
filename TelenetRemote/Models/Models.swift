@@ -40,6 +40,24 @@ struct Channel: Identifiable, Hashable {
     let isRadio: Bool
 }
 
+/// Een programma uit de programmagids (EPG).
+struct EPGProgram: Hashable {
+    let title: String
+    let start: Date
+    let end: Date
+
+    /// Voortgang tussen 0 en 1 op het gegeven moment.
+    func progress(at date: Date) -> Double {
+        let total = end.timeIntervalSince(start)
+        guard total > 0 else { return 0 }
+        return min(max(date.timeIntervalSince(start) / total, 0), 1)
+    }
+
+    var timeRange: String {
+        "\(start.formatted(date: .omitted, time: .shortened))–\(end.formatted(date: .omitted, time: .shortened))"
+    }
+}
+
 /// Wat er momenteel op de box speelt (afgeleid uit `CPE.uiStatus`).
 struct NowPlaying: Equatable {
     var uiStatus: String?

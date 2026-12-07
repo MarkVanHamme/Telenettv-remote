@@ -65,7 +65,15 @@ struct ChannelListView: View {
                     Color.clear
                 }
                 .frame(width: 48, height: 28)
-                Text(channel.name).foregroundStyle(.primary)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(channel.name).foregroundStyle(.primary)
+                    if let now = remote.nowAndNext(channelId: channel.id).now {
+                        Text(now.title)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+                }
                 Spacer()
                 if channel.id == remote.currentChannel?.id {
                     Image(systemName: "play.circle.fill").foregroundStyle(Color.accentColor)

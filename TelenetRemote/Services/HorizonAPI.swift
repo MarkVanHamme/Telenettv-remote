@@ -189,6 +189,47 @@ actor HorizonAPI {
         .sorted { $0.number < $1.number }
     }
 
+    /// Lengte van één blok in de programmagids (6 uur, uitgelijnd op UTC 00/06/12/18 u).
+    static let epgSegmentDuration: TimeInterval = 6 * 3600
+
+    static func epgSegmentStart(for date: Date) -> Date {
+        let t = (date.timeIntervalSince1970 / epgSegmentDuration).rounded(.down) * epgSegmentDuration
+        return Date(timeIntervalSince1970: t)
+    }
+
+    /// Haalt één blok van de programmagids op: per zender-ID de programma's in dat blok.
+    /// Dit is een publiek, statisch bestand (geen aanmelding nodig).
+    func epgSegment(start: Date, language: String) async throws -> [String: [EPGProgram]] {
+        let base = try await serviceURL("epgPackager-lite")
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = TimeZone(identifier: "UTC")
+        formatter.dateFormat = "yyyyMMddHH'0000'"
+        guard let url = URL(string: "\(base)/be/\(language)/events/segments/\(formatter.string(from: start))") else {
+            throw HorizonError.badResponse
+        }
+        let (data, response) = try await session.data(from: url)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        guard (200..<300).contains(status) else { throw HorizonError.http(status, nil) }
+        guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let entries = json["entries"] as? [[String: Any]] else { throw HorizonError.badResponse }
+
+        var result: [String: [EPGProgram]] = [:]
+        for entry in entries {
+            guard let channelId = entry["channelId"] as? String,
+                  let events = entry["events"] as? [[String: Any]] else { continue }
+            result[channelId] = events.compactMap { event in
+                guard let title = event["title"] as? String,
+                      let start = (event["startTime"] as? NSNumber)?.doubleValue,
+                      let end = (event["endTime"] as? NSNumber)?.doubleValue, end > start else { return nil }
+                return EPGProgram(title: title,
+                                  start: Date(timeIntervalSince1970: start),
+                                  end: Date(timeIntervalSince1970: end))
+            }
+        }
+        return result
+    }
+
     func logout() {
         Self.storedRefreshToken = nil
         accessToken = nil

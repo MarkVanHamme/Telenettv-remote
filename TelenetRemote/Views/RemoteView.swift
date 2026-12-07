@@ -186,14 +186,46 @@ struct RemoteView: View {
                     .frame(width: 56, height: 36)
                     .foregroundStyle(.secondary)
             }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(nowPlayingTitle).font(.subheadline.bold()).lineLimit(1)
-                Text(nowPlayingSubtitle).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            TimelineView(.periodic(from: .now, by: 30)) { context in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(nowPlayingTitle).font(.subheadline.bold()).lineLimit(1)
+                    if let program = currentPrograms(at: context.date), program.now != nil || program.next != nil {
+                        programLines(now: program.now, next: program.next, date: context.date)
+                    } else {
+                        Text(nowPlayingSubtitle).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    }
+                }
             }
-            Spacer()
+            Spacer(minLength: 0)
         }
         .padding(12)
         .background(Color(.secondarySystemBackground).opacity(0.6), in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    /// Programma's van de zender die nu speelt (alleen als de box aan staat).
+    private func currentPrograms(at date: Date) -> (now: EPGProgram?, next: EPGProgram?)? {
+        guard remote.mqttConnected, remote.selectedPowerState == .running,
+              let channel = remote.currentChannel else { return nil }
+        return remote.nowAndNext(channelId: channel.id, at: date)
+    }
+
+    @ViewBuilder
+    private func programLines(now: EPGProgram?, next: EPGProgram?, date: Date) -> some View {
+        if let now {
+            Text(now.title).font(.caption.weight(.semibold)).lineLimit(1)
+            HStack(spacing: 6) {
+                ProgressView(value: now.progress(at: date))
+                    .tint(.accentColor)
+                    .frame(maxWidth: 90)
+                Text(now.timeRange).font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
+            }
+        }
+        if let next {
+            Text("Straks \(next.start.formatted(date: .omitted, time: .shortened)): \(next.title)")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+        }
     }
 
     private var nowPlayingTitle: String {
