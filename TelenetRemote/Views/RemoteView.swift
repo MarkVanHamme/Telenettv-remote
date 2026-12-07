@@ -102,6 +102,16 @@ struct RemoteView: View {
             .sheet(isPresented: $showSettings) {
                 SettingsView()
             }
+            .alert("TV-box is offline", isPresented: $remote.showOfflinePowerNotice) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("""
+                Je TV-box staat in diepe stand-by (eco) en is niet verbonden met de Telenet-cloud, \
+                dus de app kan hem niet aanzetten. Zet hem aan met de gewone afstandsbediening. \
+                Wil je hem voortaan ook vanuit de app kunnen aanzetten, kies dan in de instellingen \
+                van de TV-box een energiestand waarbij hij verbonden blijft (actieve stand-by).
+                """)
+            }
         }
     }
 

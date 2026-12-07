@@ -24,6 +24,8 @@ final class RemoteController: ObservableObject {
     @Published var nowPlaying: [String: NowPlaying] = [:]
     @Published var channels: [Channel] = []
     @Published var mqttConnected = false
+    /// Toont uitleg wanneer je de aan/uit-toets gebruikt terwijl de box offline is.
+    @Published var showOfflinePowerNotice = false
 
     @AppStorage("hapticsEnabled") var hapticsEnabled = true
 
@@ -215,6 +217,9 @@ final class RemoteController: ObservableObject {
     func send(_ key: RemoteKey) {
         haptic(key == .power ? .heavy : .light)
         dlog("toets \(key.rawValue) (mqtt verbonden: \(mqttConnected))")
+        // Een box in diepe stand-by is niet via de cloud bereikbaar; we sturen de toets
+        // toch (voor het geval de status verouderd is), maar leggen uit waarom er niets gebeurt.
+        if key == .power, selectedPowerState == .offline { showOfflinePowerNotice = true }
         guard let mqtt, let box = selectedBoxId else { return }
         mqtt.publish("\(householdId)/\(box)", json: [
             "type": "CPE.KeyEvent",
