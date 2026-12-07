@@ -62,10 +62,25 @@ In Xcode:
      van `refreshToken` uit het antwoord.
   4. Plak die in de app.
 
+## Sony Bravia-TV (optioneel)
+
+Heb je een Sony Bravia (Android TV), dan kan de app ook de TV aan- en uitzetten, het volume
+regelen en dempen. Dat gaat rechtstreeks over je thuisnetwerk, dus je iPhone moet op je
+thuiswifi zitten.
+
+1. Op de TV: *Instellingen → Netwerk → Thuisnetwerk → IP-besturing*. Kies bij
+   *Authenticatie* "Normaal en vooraf gedeelde sleutel", vul een zelfgekozen sleutel in en
+   zet *Op afstand starten* aan (anders reageert de TV niet in stand-by).
+2. Geef de TV in je router liefst een vast IP-adres.
+3. In de app: *Instellingen → Sony Bravia-TV*: vul het IP-adres en de sleutel in, kies
+   eventueel op welke HDMI-ingang de Telenet-box zit en tik op *Test verbinding*.
+
+Bovenaan de afstandsbediening verschijnt dan een TV-rij met aan/uit, dempen en volume.
+
 ## Beperkingen
 
-- **Volume** wordt door je TV/soundbar geregeld, niet door de TV-box. Die toetsen zitten dus
-  niet in de app.
+- **Volume** wordt door je TV/soundbar geregeld, niet door de TV-box. Met een Sony Bravia
+  kan de app dat wel (zie hieronder); voor andere TV's zitten die toetsen niet in de app.
 - Werkt met de Telenet TV-box op het EOS/Horizon-platform. Oudere Digicorders of boxen op
   Android TV worden niet ondersteund.
 - Dit is geen officiële Telenet-app. De gebruikte cloud-API is niet publiek gedocumenteerd en
@@ -80,7 +95,9 @@ TelenetRemote/
   Services/HorizonAPI.swift     REST: authenticatie, configuratie, boxen, zenders
   Services/MQTTClient.swift     Lichtgewicht MQTT 3.1.1 over WebSocket
   Services/RemoteController.swift  App-state, toetsen versturen, status ontvangen
-  Services/Keychain.swift       Veilige opslag van het refresh token
+  Services/BraviaClient.swift   Sony Bravia IP-besturing (aan/uit, ingang, volume)
+  Services/BraviaController.swift  App-state voor de Bravia-TV
+  Services/Keychain.swift       Veilige opslag van het refresh token en de TV-sleutel
   Models/                       Toetsen, boxen, zenders
   Views/                        SwiftUI-schermen (login, afstandsbediening, zenders, ...)
 ```

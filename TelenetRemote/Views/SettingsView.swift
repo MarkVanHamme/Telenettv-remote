@@ -2,9 +2,12 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject var remote: RemoteController
+    @EnvironmentObject var bravia: BraviaController
     @Environment(\.dismiss) private var dismiss
     @AppStorage("hapticsEnabled") private var hapticsEnabled = true
     @State private var confirmLogout = false
+    @State private var braviaTestResult: String?
+    @State private var testingBravia = false
 
     private var appVersion: String {
         let info = Bundle.main.infoDictionary
@@ -42,6 +45,43 @@ struct SettingsView: View {
                     Button("Opnieuw verbinden") {
                         Task { await remote.start() }
                     }
+                }
+
+                Section {
+                    TextField("IP-adres, bv. 192.168.1.50", text: $bravia.host)
+                        .keyboardType(.numbersAndPunctuation)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                    SecureField("Vooraf gedeelde sleutel (PSK)", text: $bravia.psk)
+                    Picker("Ingang Telenet-box", selection: $bravia.hdmiPort) {
+                        Text("Niet wijzigen").tag(0)
+                        ForEach(1...4, id: \.self) { Text("HDMI \($0)").tag($0) }
+                    }
+                    Button {
+                        testingBravia = true
+                        Task {
+                            braviaTestResult = await bravia.testConnection()
+                            testingBravia = false
+                        }
+                    } label: {
+                        HStack {
+                            Text("Test verbinding")
+                            if testingBravia { Spacer(); ProgressView() }
+                        }
+                    }
+                    .disabled(!bravia.isConfigured || testingBravia)
+                    if let braviaTestResult {
+                        Text(braviaTestResult).font(.footnote).foregroundStyle(.secondary)
+                    }
+                } header: {
+                    Text("Sony Bravia-TV")
+                } footer: {
+                    Text("""
+                    Op de TV: Instellingen → Netwerk → Thuisnetwerk → IP-besturing. Kies bij \
+                    Authenticatie "Normaal en vooraf gedeelde sleutel", vul een sleutel in en zet \
+                    "Op afstand starten" aan. Werkt alleen als je iPhone op je thuiswifi zit. \
+                    Geef de TV in je router liefst een vast IP-adres.
+                    """)
                 }
 
                 Section("Over") {

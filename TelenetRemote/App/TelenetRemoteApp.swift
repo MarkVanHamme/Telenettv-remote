@@ -3,17 +3,22 @@ import SwiftUI
 @main
 struct TelenetRemoteApp: App {
     @StateObject private var remote = RemoteController()
+    @StateObject private var bravia = BraviaController()
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .environmentObject(remote)
+                .environmentObject(bravia)
                 .preferredColorScheme(.dark)
                 .tint(.accentColor)
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { remote.appBecameActive() }
+            if phase == .active {
+                remote.appBecameActive()
+                Task { await bravia.refreshStatus() }
+            }
         }
     }
 }

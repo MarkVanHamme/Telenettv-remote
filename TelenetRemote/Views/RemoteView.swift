@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RemoteView: View {
     @EnvironmentObject var remote: RemoteController
+    @EnvironmentObject var bravia: BraviaController
     @AppStorage("useTouchpad") private var useTouchpad = false
     @State private var showNumbers = false
     @State private var showChannels = false
@@ -12,6 +13,10 @@ struct RemoteView: View {
             ScrollView {
                 VStack(spacing: 22) {
                     statusCard
+
+                    if bravia.isConfigured {
+                        BraviaRow()
+                    }
 
                     // Bovenste rij: aan/uit, terug, menu
                     HStack {
