@@ -203,7 +203,19 @@ final class RemoteController: ObservableObject {
            boxes.contains(where: { $0.id == source }) {
             let raw = (json["state"] as? String ?? "").uppercased()
             let state = BoxPowerState(rawValue: raw) ?? (raw.hasPrefix("OFFLINE") ? .offline : .unknown)
+            let previous = powerStates[source]
             powerStates[source] = state
+            // Box gaat aan (van stand-by/offline naar aan): eventueel Homey-scène starten.
+            // Bij het opstarten van de app (nog geen vorige status) gebeurt er niets.
+            if state == .running, previous == .standby || previous == .offline,
+               HomeyScene.isEnabled, source == (HomeyScene.boxId ?? selectedBoxId) {
+                let name = boxes.first { $0.id == source }?.name ?? source
+                dlog("Box \(name) ging aan: Homey-scène starten")
+                Task { [weak self] in
+                    let result = await HomeyScene.trigger(tag: name)
+                    self?.dlog("Homey: \(result)")
+                }
+            }
             if state == .running { requestUiStatus(source) }
             return
         }

@@ -8,6 +8,11 @@ struct SettingsView: View {
     @State private var confirmLogout = false
     @State private var braviaTestResult: String?
     @State private var testingBravia = false
+    @AppStorage(HomeyScene.enabledKey) private var homeyEnabled = false
+    @AppStorage(HomeyScene.webhookKey) private var homeyWebhook = ""
+    @AppStorage(HomeyScene.boxKey) private var homeyBoxId = ""
+    @State private var homeyTestResult: String?
+    @State private var testingHomey = false
 
     private var appVersion: String {
         let info = Bundle.main.infoDictionary
@@ -81,6 +86,45 @@ struct SettingsView: View {
                     Authenticatie "Normaal en vooraf gedeelde sleutel", vul een sleutel in en zet \
                     "Op afstand starten" aan. Werkt alleen als je iPhone op je thuiswifi zit. \
                     Geef de TV in je router liefst een vast IP-adres.
+                    """)
+                }
+
+                Section {
+                    Toggle("Cosy verlichting bij aanzetten", isOn: $homeyEnabled)
+                    if homeyEnabled {
+                        Picker("TV-box", selection: $homeyBoxId) {
+                            Text("Geselecteerde box").tag("")
+                            ForEach(remote.boxes) { box in Text(box.name).tag(box.id) }
+                        }
+                        TextField("https://webhook.homey.app/…", text: $homeyWebhook, axis: .vertical)
+                            .keyboardType(.URL)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .font(.footnote)
+                        Button {
+                            testingHomey = true
+                            Task {
+                                homeyTestResult = await HomeyScene.trigger(tag: "test")
+                                testingHomey = false
+                            }
+                        } label: {
+                            HStack {
+                                Text("Test nu")
+                                if testingHomey { Spacer(); ProgressView() }
+                            }
+                        }
+                        .disabled(homeyWebhook.isEmpty || testingHomey)
+                        if let homeyTestResult {
+                            Text(homeyTestResult).font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                } header: {
+                    Text("Homey")
+                } footer: {
+                    Text("""
+                    Wanneer de gekozen TV-box aangaat (van stand-by naar aan), start de app je \
+                    Homey-flow via een webhook — bv. spots op 20% en de Hue-lampen aan. Werkt \
+                    terwijl de app open is, ook als je de box met de gewone afstandsbediening aanzet.
                     """)
                 }
 

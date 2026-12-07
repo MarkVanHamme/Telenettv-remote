@@ -1,0 +1,41 @@
+import Foundation
+
+/// Start een Homey-flow via een webhook wanneer een TV-box aangaat, bv. voor
+/// cosy verlichting in de woonkamer.
+///
+/// In Homey: maak een flow met als trigger "Webhook event … has been received"
+/// (Logica) en plak de URL `https://webhook.homey.app/<homey-id>/<event>` in de app.
+enum HomeyScene {
+    static let enabledKey = "homey.cosyEnabled"
+    static let webhookKey = "homey.webhookURL"
+    static let boxKey = "homey.cosyBoxId"
+
+    static var isEnabled: Bool { UserDefaults.standard.bool(forKey: enabledKey) }
+    static var boxId: String? { UserDefaults.standard.string(forKey: boxKey) }
+
+    static var webhookURL: URL? {
+        guard let raw = UserDefaults.standard.string(forKey: webhookKey)?
+            .trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty,
+              let url = URL(string: raw), url.scheme == "https" else { return nil }
+        return url
+    }
+
+    /// Roept de webhook aan; geeft een leesbaar resultaat terug.
+    @discardableResult
+    static func trigger(tag: String? = nil) async -> String {
+        guard var url = webhookURL else { return "Vul eerst een geldige Homey-webhook-URL in (https://…)." }
+        if let tag, var components = URLComponents(url: url, resolvingAgainstBaseURL: false) {
+            components.queryItems = (components.queryItems ?? []) + [URLQueryItem(name: "tag", value: tag)]
+            url = components.url ?? url
+        }
+        var request = URLRequest(url: url)
+        request.timeoutInterval = 10
+        do {
+            let (_, response) = try await URLSession.shared.data(for: request)
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            return (200..<300).contains(status) ? "Homey-flow gestart." : "Homey antwoordde met fout \(status)."
+        } catch {
+            return "Homey niet bereikbaar: \(error.localizedDescription)"
+        }
+    }
+}
