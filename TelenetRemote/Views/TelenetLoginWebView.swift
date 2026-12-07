@@ -52,41 +52,80 @@ struct TelenetLoginWebView: UIViewRepresentable {
         }
     }
 
-    /// Luistert mee met fetch/XHR-antwoorden en localStorage op zoek naar een refreshToken.
-    private static let hookScript = """
+    /// Luistert mee met fetch/XHR-verkeer en localStorage op zoek naar een refreshToken.
+    /// De telenet.tv-site is een Flutter-webapp: die haalt antwoorden binnen als
+    /// `arraybuffer`, dus we decoderen ook binaire antwoorden en kijken naar wat de site
+    /// zelf verstuurt (het refresh-verzoek bevat het token in de body). Flutter bewaart
+    /// instellingen als JSON-strings in localStorage, dus ook ge-escapete varianten tellen.
+    private static let hookScript = #"""
     (function () {
+      var sent = false;
+      var re = /\\?"refreshToken\\?"\s*:\s*\\?"([^"\\]{20,})/;
+      function post(t) {
+        if (sent) return;
+        sent = true;
+        try { window.webkit.messageHandlers.token.postMessage(t); } catch (e) {}
+      }
       function check(text) {
         try {
           if (!text || typeof text !== 'string') return;
-          var m = text.match(/"refreshToken"\\s*:\\s*"([^"]+)"/);
-          if (m) window.webkit.messageHandlers.token.postMessage(m[1]);
+          var m = text.match(re);
+          if (m) post(m[1]);
         } catch (e) {}
+      }
+      var dec = (typeof TextDecoder !== 'undefined') ? new TextDecoder() : null;
+      function checkAny(v) {
+        try {
+          if (v == null) return;
+          if (typeof v === 'string') return check(v);
+          if (v instanceof ArrayBuffer) { if (dec) check(dec.decode(new Uint8Array(v))); return; }
+          if (ArrayBuffer.isView(v)) { if (dec) check(dec.decode(v)); return; }
+          if (typeof Blob !== 'undefined' && v instanceof Blob) { v.text().then(check); return; }
+          if (typeof v === 'object') check(JSON.stringify(v));
+        } catch (e) {}
+      }
+      // Laat vervangen functies er als native uitzien, zodat de site ze niet weigert.
+      function disguise(fn, orig) {
+        try {
+          var s = Function.prototype.toString.call(orig);
+          Object.defineProperty(fn, 'toString', { value: function () { return s; } });
+        } catch (e) {}
+        return fn;
       }
       var origFetch = window.fetch;
       if (origFetch) {
-        window.fetch = function () {
+        window.fetch = disguise(function (input, init) {
+          try { if (init && init.body) checkAny(init.body); } catch (e) {}
           return origFetch.apply(this, arguments).then(function (resp) {
-            try { resp.clone().text().then(check); } catch (e) {}
+            try { resp.clone().arrayBuffer().then(checkAny); } catch (e) {}
             return resp;
           });
-        };
+        }, origFetch);
       }
       var origSend = XMLHttpRequest.prototype.send;
-      XMLHttpRequest.prototype.send = function () {
+      XMLHttpRequest.prototype.send = disguise(function (body) {
+        checkAny(body);
         this.addEventListener('load', function () {
           try {
             if (this.responseType === '' || this.responseType === 'text') check(this.responseText);
-            else if (this.responseType === 'json') check(JSON.stringify(this.response));
+            else checkAny(this.response);
           } catch (e) {}
         });
         return origSend.apply(this, arguments);
-      };
+      }, origSend);
+      function scan(store) {
+        for (var i = 0; i < store.length; i++) {
+          var k = store.key(i), v = store.getItem(k);
+          if (/refreshtoken/i.test(k) && !/expir/i.test(k) && v) {
+            var t = v.replace(/^"+|"+$/g, '');
+            if (/^[^\s"{}\[\]]{20,}$/.test(t)) { post(t); return; }
+          }
+          check(v);
+        }
+      }
       setInterval(function () {
-        try {
-          for (var i = 0; i < localStorage.length; i++) check(localStorage.getItem(localStorage.key(i)));
-          for (var j = 0; j < sessionStorage.length; j++) check(sessionStorage.getItem(sessionStorage.key(j)));
-        } catch (e) {}
+        try { scan(localStorage); scan(sessionStorage); } catch (e) {}
       }, 1500);
     })();
-    """
+    """#
 }
