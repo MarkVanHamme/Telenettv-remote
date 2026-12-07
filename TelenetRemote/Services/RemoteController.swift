@@ -84,6 +84,7 @@ final class RemoteController: ObservableObject {
             let saved = UserDefaults.standard.string(forKey: "selectedBoxId")
             selectedBoxId = boxes.first(where: { $0.id == saved })?.id ?? boxes.first?.id
 
+            dlog("boxen: \(boxes.map { "\($0.id) \($0.platform ?? "-")" })")
             phase = .connecting("Verbinden met je TV-box…")
             try await connectMQTT()
             phase = .ready
@@ -95,6 +96,7 @@ final class RemoteController: ObservableObject {
             HorizonAPI.storedRefreshToken = nil
             phase = .error("Je Telenet-sessie is verlopen of ongeldig. Meld je opnieuw aan.")
         } catch {
+            dlog("start() fout: \(error)")
             phase = .error(error.localizedDescription)
         }
     }
@@ -121,6 +123,7 @@ final class RemoteController: ObservableObject {
     }
 
     private func mqttStateChanged(_ state: MQTTClient.State) {
+        dlog("MQTT state: \(state)")
         switch state {
         case .connected:
             mqttConnected = true
@@ -148,7 +151,9 @@ final class RemoteController: ObservableObject {
             "state": BoxPowerState.running.rawValue,
             "deviceType": "HGO",
         ])
-        boxes.forEach { requestUiStatus($0.id) }
+        // Geen getUiStatus naar boxen die niet aan staan: de broker verbreekt dan de
+        // verbinding. Zodra een box via `/status` meldt dat hij aan staat, vragen we het op.
+        boxes.filter { powerStates[$0.id] == .running }.forEach { requestUiStatus($0.id) }
     }
 
     private func scheduleReconnect() {
@@ -170,11 +175,13 @@ final class RemoteController: ObservableObject {
     }
 
     private func handleMessage(topic: String, payload: Data) {
+        dlog("MQTT <- \(topic): \(String(decoding: payload.prefix(600), as: UTF8.self))")
         guard let json = try? JSONSerialization.jsonObject(with: payload) as? [String: Any] else { return }
 
         if topic.hasSuffix("/status"), let source = json["source"] as? String,
            boxes.contains(where: { $0.id == source }) {
-            let state = BoxPowerState(rawValue: (json["state"] as? String ?? "").uppercased()) ?? .unknown
+            let raw = (json["state"] as? String ?? "").uppercased()
+            let state = BoxPowerState(rawValue: raw) ?? (raw.hasPrefix("OFFLINE") ? .offline : .unknown)
             powerStates[source] = state
             if state == .running { requestUiStatus(source) }
             return
@@ -194,7 +201,8 @@ final class RemoteController: ObservableObject {
     }
 
     private func requestUiStatus(_ boxId: String) {
-        guard let mqtt, mqttConnected else { return }
+        guard let mqtt, mqttConnected, powerStates[boxId] == .running else { return }
+        dlog("MQTT -> getUiStatus \(boxId)")
         mqtt.publish("\(householdId)/\(boxId)", json: [
             "id": MQTTClient.randomClientId(length: 8),
             "type": "CPE.getUiStatus",
@@ -206,6 +214,7 @@ final class RemoteController: ObservableObject {
 
     func send(_ key: RemoteKey) {
         haptic(key == .power ? .heavy : .light)
+        dlog("toets \(key.rawValue) (mqtt verbonden: \(mqttConnected))")
         guard let mqtt, let box = selectedBoxId else { return }
         mqtt.publish("\(householdId)/\(box)", json: [
             "type": "CPE.KeyEvent",
@@ -242,6 +251,12 @@ final class RemoteController: ObservableObject {
                 "speed": 1,
             ],
         ])
+    }
+
+    private func dlog(_ message: @autoclosure () -> String) {
+        #if DEBUG
+        FileHandle.standardError.write(Data("[TVRemote] \(message())\n".utf8))
+        #endif
     }
 
     private func haptic(_ style: UIImpactFeedbackGenerator.FeedbackStyle) {
