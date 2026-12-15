@@ -51,6 +51,29 @@ In Xcode:
    ontwikkelaarscertificaat (alleen de eerste keer). Op iOS 16+ moet je ook
    *Instellingen → Privacy en beveiliging → Ontwikkelaarsmodus* aanzetten.
 
+## Verspreiden via TestFlight
+
+De workflow `.github/workflows/testflight.yml` bouwt bij elke wijziging aan de app een
+ondertekende release en zet die op TestFlight (team `DSSLM6PM3H`). Het buildnummer is het
+volgnummer van de GitHub-run, dus elke upload is uniek.
+
+Eenmalig in te stellen:
+
+1. **App aanmaken in App Store Connect** (<https://appstoreconnect.apple.com> → *Apps* → **+**
+   → *Nieuwe app*): platform iOS, bundle-ID `be.telenetremote.app`, een naam en SKU naar keuze.
+2. **API-sleutel maken**: *Gebruikers en toegang* → *Integraties* → *App Store Connect API*
+   → *Teamsleutels* → **+**, met de rol **Admin** (nodig om in de cloud te ondertekenen).
+   Download het `.p8`-bestand (kan maar één keer) en noteer de *Key ID* en de *Issuer ID*.
+3. **Secrets in GitHub** (*Settings → Secrets and variables → Actions*):
+   `ASC_KEY_ID`, `ASC_ISSUER_ID` en `ASC_KEY_P8` (de volledige tekst van het `.p8`-bestand).
+4. Start de workflow (*Actions → TestFlight → Run workflow*) of push een wijziging.
+   Na een kwartiertje verwerking staat de build in App Store Connect onder *TestFlight*.
+5. **Testers uitnodigen**: interne testers (leden van je team) kunnen meteen testen. Voor
+   externe testers maak je een groep aan en voeg je de build toe; de eerste build van een
+   versie gaat dan kort langs Apple's beta-review. Een openbare link delen kan ook.
+
+Zonder de secrets slaat de workflow de upload gewoon over.
+
 ## Aanmelden
 
 - **Aanmelden met Telenet**: opent telenet.tv. Meld je aan met je Telenet-login; zodra de site
