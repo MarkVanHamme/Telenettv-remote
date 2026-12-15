@@ -74,6 +74,16 @@ Eenmalig in te stellen:
 
 Zonder de secrets slaat de workflow de upload gewoon over.
 
+**Testinformatie**: na elke upload vult de workflow via de App Store Connect API de
+beschrijving, de feedback- en privacy-URL's, de notities voor Apple's beta-review en
+"Wat te testen" (met de commits van die build) in. De teksten staan in
+[`testflight/beta-info.json`](testflight/beta-info.json); het privacybeleid in
+[`PRIVACY.md`](PRIVACY.md). Een wijziging enkel in `testflight/` werkt de info bij zonder
+nieuwe build, en via *Run workflow* → *Enkel de testinformatie bijwerken* kan dat ook manueel.
+Je contactgegevens voor de beta-review en het feedback-adres zet je als GitHub-*variabelen*
+(`BETA_FEEDBACK_EMAIL`, `BETA_CONTACT_FIRST_NAME`, `BETA_CONTACT_LAST_NAME`,
+`BETA_CONTACT_EMAIL`, `BETA_CONTACT_PHONE`) of vul je één keer zelf in App Store Connect in.
+
 ## Aanmelden
 
 - **Aanmelden met Telenet**: opent telenet.tv. Meld je aan met je Telenet-login; zodra de site

@@ -1,0 +1,16 @@
+{
+  "bundleId": "be.telenetremote.app",
+  "marketingUrl": "https://github.com/MarkVanHamme/Telenettv-remote",
+  "privacyPolicyUrl": "https://github.com/MarkVanHamme/Telenettv-remote/blob/HEAD/PRIVACY.md",
+  "localizations": {
+    "nl": {
+      "description": "Belgian TV Remote maakt van je iPhone een afstandsbediening voor je Telenet TV-box (EOS/Horizon).\n\n• Aan/uit, pijltjes en OK, of een touchpad met veeggebaren\n• Zender +/−, cijfers, terug, menu, gids, info en de gekleurde toetsen\n• Afspelen, pauzeren, spoelen en opnemen\n• Zenderlijst met logo's, zoeken en favorieten: tik om meteen te schakelen\n• Wat er nu en straks op tv komt\n• Meerdere boxen in huis\n• Optioneel: Sony Bravia-TV aan/uit en volume, en een Homey-flow starten wanneer de box aangaat\n\nWerkt via de Telenet-cloud, ook buiten je wifi. Je hebt een Telenet TV-abonnement met een EOS-box nodig. Dit is geen officiële Telenet-app.",
+      "whatToTest": "Meld je aan met je Telenet-login en probeer:\n• de box aan- en uitzetten\n• zappen via de zenderlijst en met de cijfertoetsen\n• het touchpad en de pijltjes in de menu's\n• pauzeren, spoelen en opnemen\n• (optioneel) je Sony Bravia of Homey koppelen in Instellingen\n\nIets vreemds gezien? Maak een screenshot en stuur hem als feedback via TestFlight."
+    },
+    "en": {
+      "description": "Belgian TV Remote turns your iPhone into a remote control for your Telenet TV box (EOS/Horizon).\n\n• Power, arrows and OK, or a swipe touchpad\n• Channel +/−, number pad, back, menu, guide, info and the coloured keys\n• Play, pause, rewind, fast-forward and record\n• Channel list with logos, search and favourites: tap to switch instantly\n• What's on now and next\n• Multiple boxes in one home\n• Optional: Sony Bravia TV power and volume, and starting a Homey flow when the box turns on\n\nWorks through the Telenet cloud, even away from your Wi-Fi. Requires a Telenet TV subscription with an EOS box. This is not an official Telenet app.",
+      "whatToTest": "Sign in with your Telenet login and try:\n• turning the box on and off\n• switching channels from the channel list and the number pad\n• the touchpad and arrows in the menus\n• pause, rewind and record\n• (optional) linking your Sony Bravia or Homey in Settings\n\nSomething odd? Take a screenshot and send it as feedback through TestFlight."
+    }
+  },
+  "reviewNotes": "This app is a remote control for the Telenet (Belgium) TV box. Signing in happens on Telenet's own website (telenet.tv) inside the app; the app only keeps the resulting refresh token in the Keychain. Using it requires a Telenet TV subscription with an EOS/Horizon set-top box, so we cannot provide a demo account. The app has no own backend, ads or tracking."
+}
