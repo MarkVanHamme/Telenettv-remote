@@ -59,7 +59,7 @@ jobs:
           BUILD=true
           if [ "$ONLY_INFO" = "true" ]; then BUILD=false; fi
           if [ "${{ github.event_name }}" = "push" ]; then
-            CHANGED=$(jq -r '[.commits[] | (.added + .modified + .removed)[]] | unique | .[]' "$GITHUB_EVENT_PATH")
+            CHANGED=$(jq -r '[(.commits // [])[] | ((.added // []) + (.modified // []) + (.removed // []))[]] | unique | .[]' "$GITHUB_EVENT_PATH")
             if [ -n "$CHANGED" ] && ! echo "$CHANGED" | grep -qvE '^testflight/'; then BUILD=false; fi
           fi
           echo "build=$BUILD" >> "$GITHUB_OUTPUT"
@@ -163,7 +163,7 @@ jobs:
             echo "BUILD_NUMBER=${{ github.run_number }}"
             echo "CHANGES<<EOF"
             if [ "${{ github.event_name }}" = "push" ]; then
-              jq -r '.commits[].message | split("\n")[0]' "$GITHUB_EVENT_PATH" | grep -v '\[skip ci\]' | sed 's/^/• /'
+              jq -r '(.commits // [])[].message | split("\n")[0]' "$GITHUB_EVENT_PATH" | grep -v '\[skip ci\]' | sed 's/^/• /'
             else
               git log -1 --format='• %s'
             fi

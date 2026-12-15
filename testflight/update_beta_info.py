@@ -98,20 +98,27 @@ def update_app_info(app_id: str, primary: str, info: dict) -> None:
 
 def update_review_detail(app_id: str, info: dict) -> None:
     detail = call("GET", f"/apps/{app_id}/betaAppReviewDetail")["data"]
-    attrs = clean({
-        "contactFirstName": os.environ.get("BETA_CONTACT_FIRST_NAME"),
-        "contactLastName": os.environ.get("BETA_CONTACT_LAST_NAME"),
-        "contactEmail": os.environ.get("BETA_CONTACT_EMAIL"),
-        "contactPhone": os.environ.get("BETA_CONTACT_PHONE"),
-        "notes": info.get("reviewNotes"),
-    })
+    contact_fields = {
+        "contactFirstName": "BETA_CONTACT_FIRST_NAME",
+        "contactLastName": "BETA_CONTACT_LAST_NAME",
+        "contactEmail": "BETA_CONTACT_EMAIL",
+        "contactPhone": "BETA_CONTACT_PHONE",
+    }
+    # Apple aanvaardt de review-gegevens enkel met volledige contactgegevens: neem wat al
+    # in App Store Connect staat en vul aan met de GitHub-variabelen.
+    current = detail.get("attributes") or {}
+    attrs = {field: os.environ.get(var) or current.get(field) for field, var in contact_fields.items()}
+    missing = [var for field, var in contact_fields.items() if not attrs[field]]
+    if missing:
+        print("::notice::Notities voor de beta-review niet ingevuld: contactgegevens ontbreken. "
+              "Vul ze één keer in App Store Connect in (TestFlight → Testinformatie) of zet de "
+              f"GitHub-variabelen {', '.join(missing)}.")
+        return
+    attrs.update(clean({"notes": info.get("reviewNotes")}))
     attrs["demoAccountRequired"] = False
     call("PATCH", f"/betaAppReviewDetails/{detail['id']}",
          {"data": {"type": "betaAppReviewDetails", "id": detail["id"], "attributes": attrs}})
-    missing = [k for k in ("contactFirstName", "contactLastName", "contactEmail", "contactPhone") if k not in attrs]
     print("Gegevens voor de beta-review bijgewerkt.")
-    if missing:
-        print(f"::notice::Niet via de workflow ingevuld (vul zelf in App Store Connect in of zet de variabelen): {', '.join(missing)}")
 
 
 def find_build(app_id: str, number: str, wait_minutes: int = 45) -> dict | None:
