@@ -1,6 +1,10 @@
-# TV Remote voor Telenet
+# Belgian TV Remote
 
-Een iOS-app (SwiftUI) die je iPhone verandert in een afstandsbediening voor je **Telenet TV-box**.
+Een iOS-app (SwiftUI) die je iPhone, iPad en Apple Watch verandert in een afstandsbediening
+voor je **TV-box van Telenet of BASE** (EOS/Horizon-platform).
+
+App Store-teksten, review-notities en een checklist voor de publicatie staan in
+[`appstore/`](appstore/README.md).
 
 ## Wat kan de app?
 
@@ -11,7 +15,17 @@ Een iOS-app (SwiftUI) die je iPhone verandert in een afstandsbediening voor je *
 - **Zenderlijst** met logo's en zoekfunctie: tik op een zender om er rechtstreeks naartoe te schakelen; veeg voor favorieten
 - Toont of de box aan/stand-by staat en welke zender er speelt
 - Meerdere TV-boxen in huis? Kies bovenaan welke box je bedient
-- Werkt via de Telenet-cloud: je iPhone hoeft niet op hetzelfde wifi-netwerk te zitten
+- Werkt via de cloud van je aanbieder: je iPhone hoeft niet op hetzelfde wifi-netwerk te zitten
+
+Nieuw in 1.1:
+
+- **Widgets** voor beginscherm en toegangsscherm, met knoppen (aan/uit, pauze, zender +/−, favorieten)
+- **Bedieningspaneel** (iOS 18): regelaars voor aan/uit, pauze en zender +/−
+- **Siri en Opdrachten**: "Zet Eén op met Belgian TV Remote", aan/uit, pauze, elke toets
+- **Apple Watch-app** (stuurt toetsen door via de iPhone)
+- **Gids** (nu/straks per zender, programma's per zender) en **Opnames** (afspelen op de tv)
+- **Favorietenrij** met zenderlogo's; **iPad**-weergave met de gids naast de bediening
+- **Nederlands, Frans en Engels**, hulp-pagina, demomodus zonder account
 
 ## Hoe werkt het?
 
@@ -114,25 +128,29 @@ Bovenaan de afstandsbediening verschijnt dan een TV-rij met aan/uit, dempen en v
 
 - **Volume** wordt door je TV/soundbar geregeld, niet door de TV-box. Met een Sony Bravia
   kan de app dat wel (zie hieronder); voor andere TV's zitten die toetsen niet in de app.
-- Werkt met de Telenet TV-box op het EOS/Horizon-platform. Oudere Digicorders of boxen op
+- Werkt met TV-boxen op het EOS/Horizon-platform (Telenet, BASE). Oudere Digicorders of boxen op
   Android TV worden niet ondersteund.
-- Dit is geen officiële Telenet-app. De gebruikte cloud-API is niet publiek gedocumenteerd en
-  kan door Telenet gewijzigd worden.
+- Dit is geen officiële app van Telenet of BASE. De gebruikte cloud-API is niet publiek
+  gedocumenteerd en kan gewijzigd worden.
+- Opnames **inplannen** kan niet vanuit de app (geen bekende API); bekijken en afspelen wel.
 
 ## Projectstructuur
 
 ```
-project.yml                     XcodeGen-projectdefinitie
+project.yml                     XcodeGen-projectdefinitie (app, widgets, Watch-app)
 TelenetRemote/
-  App/TelenetRemoteApp.swift    App-ingang + routering tussen schermen
-  Services/HorizonAPI.swift     REST: authenticatie, configuratie, boxen, zenders
-  Services/MQTTClient.swift     Lichtgewicht MQTT 3.1.1 over WebSocket
-  Services/RemoteController.swift  App-state, toetsen versturen, status ontvangen
-  Services/BraviaClient.swift   Sony Bravia IP-besturing (aan/uit, ingang, volume)
-  Services/BraviaController.swift  App-state voor de Bravia-TV
-  Services/Keychain.swift       Veilige opslag van het refresh token en de TV-sleutel
-  Models/                       Toetsen, boxen, zenders
-  Views/                        SwiftUI-schermen (login, afstandsbediening, zenders, ...)
+  App/TelenetRemoteApp.swift    App-ingang, tabbladen, iPad-weergave
+  Shared/                       Ook in de widget-extensie: API, MQTT, modellen,
+                                App Group, RemoteSender (losse commando's), Siri-acties,
+                                Localizable.xcstrings (NL/FR/EN)
+  Intents/                      App Shortcuts (Siri-zinnen) + vertalingen
+  Services/RemoteController.swift  App-state, toetsen versturen, status, gids, opnames
+  Services/WatchBridge.swift    Verbinding met de Apple Watch
+  Services/Bravia*.swift        Sony Bravia IP-besturing (aan/uit, ingang, volume)
+  Views/                        SwiftUI-schermen (bediening, gids, opnames, hulp, ...)
+Widgets/                        WidgetKit-extensie: widgets + Bedieningspaneel-regelaars
+Watch/                          watchOS-app
+appstore/                       App Store-teksten, review-notities, checklist
 ```
 
 Met dank aan het open-source project [lghorizon](https://pypi.org/project/lghorizon/)

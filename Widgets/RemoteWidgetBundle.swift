@@ -5,7 +5,7 @@ import WidgetKit
 /// Bedieningspaneel erbij.
 @main
 enum RemoteWidgetsMain {
-    static func main() {
+    @MainActor static func main() {
         if #available(iOS 18.0, *) {
             RemoteWidgetBundle18.main()
         } else {
