@@ -44,9 +44,16 @@ struct SettingsView: View {
                     }
                 }
 
+                if remote.isDemo {
+                    Section {
+                        Label("Demomodus: er gaat niets naar een echte TV-box.", systemImage: "play.circle")
+                        Button("Stop de demo en meld je aan") { dismiss(); remote.logout() }
+                    }
+                }
+
                 Section("Bediening") {
                     Toggle("Trillen bij toetsdruk", isOn: $hapticsEnabled)
-                    LabeledContent("Verbinding", value: remote.mqttConnected ? "Verbonden" : "Niet verbonden")
+                    LabeledContent("Verbinding", value: remote.mqttConnected ? String(localized: "Verbonden") : String(localized: "Niet verbonden"))
                     Button("Opnieuw verbinden") {
                         Task { await remote.start() }
                     }
@@ -58,9 +65,9 @@ struct SettingsView: View {
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     SecureField("Vooraf gedeelde sleutel (PSK)", text: $bravia.psk)
-                    Picker("Ingang Telenet-box", selection: $bravia.hdmiPort) {
+                    Picker("Ingang van de TV-box", selection: $bravia.hdmiPort) {
                         Text("Niet wijzigen").tag(0)
-                        ForEach(1...4, id: \.self) { Text("HDMI \($0)").tag($0) }
+                        ForEach(1...4, id: \.self) { Text(verbatim: "HDMI \($0)").tag($0) }
                     }
                     Button {
                         testingBravia = true
@@ -128,7 +135,21 @@ struct SettingsView: View {
                     """)
                 }
 
+                Section {
+                    NavigationLink {
+                        HelpView()
+                    } label: {
+                        Label("Hulp en veelgestelde vragen", systemImage: "questionmark.circle")
+                    }
+                    Link(destination: URL(string: "https://github.com/MarkVanHamme/Telenettv-remote/blob/HEAD/PRIVACY.md")!) {
+                        Label("Privacybeleid", systemImage: "hand.raised")
+                    }
+                }
+
                 Section("Over") {
+                    if !remote.isDemo {
+                        LabeledContent("Tv-aanbieder", value: remote.provider.displayName)
+                    }
                     LabeledContent("Gemaakt door", value: "In The Spotlights BV")
                     LabeledContent("Versie", value: appVersion)
                 }
@@ -136,7 +157,7 @@ struct SettingsView: View {
                 Section {
                     Button("Afmelden", role: .destructive) { confirmLogout = true }
                 } footer: {
-                    Text("Deze app is niet officieel en niet verbonden aan Telenet. Ze gebruikt hetzelfde cloudplatform als de Telenet TV-app.")
+                    Text("Deze app is onafhankelijk en niet verbonden aan Telenet, BASE of Liberty Global. Ze gebruikt hetzelfde cloudplatform als de tv-app van je aanbieder.")
                 }
             }
             .navigationTitle("Instellingen")

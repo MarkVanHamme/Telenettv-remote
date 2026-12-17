@@ -18,6 +18,8 @@ on:
   push:
     paths:
       - "TelenetRemote/**"
+      - "Widgets/**"
+      - "Watch/**"
       - "project.yml"
       - "testflight/**"
       - ".github/workflows/testflight.yml"
@@ -102,6 +104,24 @@ jobs:
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
             CODE_SIGNING_ALLOWED=NO \
             archive -quiet
+
+      # Zonder ondertekening komen de entitlements (App Group voor widgets en Siri)
+      # niet in het archief. Zet ze er met een ad-hoc-handtekening in; de export
+      # ondertekent daarna opnieuw met het distributiecertificaat en neemt ze over.
+      - name: Entitlements in het archief zetten
+        run: |
+          APP="$RUNNER_TEMP/TelenetRemote.xcarchive/Products/Applications/TelenetRemote.app"
+          sign() {
+            cp "$2" "$1/archived-expanded-entitlements.xcent"
+            codesign --force --sign - --timestamp=none --entitlements "$2" "$1"
+          }
+          sign "$APP/PlugIns/RemoteWidgets.appex" Widgets/Widgets.entitlements
+          if [ -d "$APP/Watch/TelenetRemoteWatch.app" ]; then
+            codesign --force --sign - --timestamp=none "$APP/Watch/TelenetRemoteWatch.app"
+          fi
+          sign "$APP" TelenetRemote/Resources/TelenetRemote.entitlements
+          codesign -d --entitlements - "$APP" 2>/dev/null | head -20
+          ls "$APP" "$APP/PlugIns" "$APP/Watch" || true
 
       - name: Upload naar TestFlight
         run: |

@@ -4,11 +4,6 @@ struct ChannelListView: View {
     @EnvironmentObject var remote: RemoteController
     @Environment(\.dismiss) private var dismiss
     @State private var search = ""
-    @AppStorage("favoriteChannels") private var favoritesRaw = ""
-
-    private var favorites: Set<String> {
-        Set(favoritesRaw.split(separator: ",").map(String.init))
-    }
 
     private var filtered: [Channel] {
         let list = remote.channels.filter { !$0.isRadio }
@@ -21,7 +16,8 @@ struct ChannelListView: View {
     var body: some View {
         NavigationStack {
             List {
-                let favs = filtered.filter { favorites.contains($0.id) }
+                let favoriteIds = Set(remote.favoriteChannels.map(\.id))
+                let favs = filtered.filter { favoriteIds.contains($0.id) }
                 if !favs.isEmpty && search.isEmpty {
                     Section("Favorieten") {
                         ForEach(favs) { row($0) }
@@ -55,16 +51,11 @@ struct ChannelListView: View {
             dismiss()
         } label: {
             HStack(spacing: 14) {
-                Text("\(channel.number)")
+                Text(verbatim: "\(channel.number)")
                     .font(.system(.body, design: .monospaced).bold())
                     .frame(width: 40, alignment: .trailing)
                     .foregroundStyle(.secondary)
-                AsyncImage(url: channel.logoURL) { image in
-                    image.resizable().scaledToFit()
-                } placeholder: {
-                    Color.clear
-                }
-                .frame(width: 48, height: 28)
+                ChannelLogo(channel: channel)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(channel.name).foregroundStyle(.primary)
                     if let now = remote.nowAndNext(channelId: channel.id).now {
@@ -82,17 +73,11 @@ struct ChannelListView: View {
         }
         .swipeActions {
             Button {
-                toggleFavorite(channel)
+                remote.toggleFavorite(channel)
             } label: {
-                Label("Favoriet", systemImage: favorites.contains(channel.id) ? "star.slash" : "star")
+                Label("Favoriet", systemImage: remote.isFavorite(channel) ? "star.slash" : "star")
             }
             .tint(.yellow)
         }
-    }
-
-    private func toggleFavorite(_ channel: Channel) {
-        var set = favorites
-        if set.contains(channel.id) { set.remove(channel.id) } else { set.insert(channel.id) }
-        favoritesRaw = set.sorted().joined(separator: ",")
     }
 }

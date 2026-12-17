@@ -9,13 +9,14 @@ enum BraviaError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notConfigured:
-            return "Vul het IP-adres en de sleutel van je TV in bij Instellingen."
+            return String(localized: "Vul het IP-adres en de sleutel van je TV in bij Instellingen.")
         case .unreachable:
-            return "TV niet bereikbaar. Zit je iPhone op je thuiswifi en staat 'Op afstand starten' aan op de TV?"
+            return String(localized: "TV niet bereikbaar. Zit je iPhone op je thuiswifi en staat 'Op afstand starten' aan op de TV?")
         case .unauthorized:
-            return "De TV weigert de sleutel. Controleer de vooraf gedeelde sleutel (PSK)."
+            return String(localized: "De TV weigert de sleutel. Controleer de vooraf gedeelde sleutel (PSK).")
         case .api(let code, let message):
-            return "TV-fout \(code)\(message.map { ": \($0)" } ?? "")"
+            let detail = message.map { ": \($0)" } ?? ""
+            return String(localized: "TV-fout \(String(code))\(detail)")
         }
     }
 }

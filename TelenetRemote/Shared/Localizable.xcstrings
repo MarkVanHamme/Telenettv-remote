@@ -1,0 +1,3206 @@
+{
+  "sourceLanguage": "nl",
+  "strings": {
+    "%@ afleveringen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ episodes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ épisodes"
+          }
+        }
+      }
+    },
+    "%@ staat op": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now on %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est allumée"
+          }
+        }
+      }
+    },
+    "%@ staat op.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is on."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est allumée."
+          }
+        }
+      }
+    },
+    "%@ van je opnameruimte gebruikt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ of your recording space used"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de votre espace d'enregistrement utilisé"
+          }
+        }
+      }
+    },
+    "Aan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allumé"
+          }
+        }
+      }
+    },
+    "Aan de slag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting started"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premiers pas"
+          }
+        }
+      }
+    },
+    "Aan/uit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Power"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marche/arrêt"
+          }
+        }
+      }
+    },
+    "Aan/uit gestuurd naar %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Power sent to %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marche/arrêt envoyé à %@."
+          }
+        }
+      }
+    },
+    "Aan/uit, zender +/−, pauze en je favoriete zenders.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Power, channel +/−, pause and your favourite channels."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marche/arrêt, chaîne +/−, pause et vos chaînes favorites."
+          }
+        }
+      }
+    },
+    "Aanmelden bij %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se connecter avec %@"
+          }
+        }
+      }
+    },
+    "Aanmelden bij %@…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signing in to %@…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion à %@…"
+          }
+        }
+      }
+    },
+    "Afleveringen niet geladen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load episodes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de charger les épisodes"
+          }
+        }
+      }
+    },
+    "Afmelden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se déconnecter"
+          }
+        }
+      }
+    },
+    "Afmelden?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se déconnecter ?"
+          }
+        }
+      }
+    },
+    "Afspelen of pauzeren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play or pause"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture ou pause"
+          }
+        }
+      }
+    },
+    "Afspelen/pauze": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play/pause"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture/pause"
+          }
+        }
+      }
+    },
+    "Afstandsbediening": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télécommande"
+          }
+        }
+      }
+    },
+    "Alle zenders": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All channels"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les chaînes"
+          }
+        }
+      }
+    },
+    "Annuleer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        }
+      }
+    },
+    "Apple Watch": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch"
+          }
+        }
+      }
+    },
+    "Bedien je TV-box vanaf je iPhone, iPad en Apple Watch.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control your TV box from your iPhone, iPad and Apple Watch."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilotez votre décodeur depuis votre iPhone, iPad et Apple Watch."
+          }
+        }
+      }
+    },
+    "Bediening": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télécommande"
+          }
+        }
+      }
+    },
+    "Bedieningspaneel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control Centre"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centre de contrôle"
+          }
+        }
+      }
+    },
+    "Belgian TV Remote is een onafhankelijke app en niet verbonden aan Telenet, BASE of Liberty Global. Merknamen worden enkel gebruikt om aan te geven met welke diensten de app werkt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belgian TV Remote is an independent app and is not affiliated with Telenet, BASE or Liberty Global. Brand names are only used to indicate which services the app works with."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belgian TV Remote est une app indépendante, sans lien avec Telenet, BASE ou Liberty Global. Les marques sont uniquement citées pour indiquer avec quels services l'app fonctionne."
+          }
+        }
+      }
+    },
+    "CH": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CH"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CH"
+          }
+        }
+      }
+    },
+    "Cijfers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numbers"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiffres"
+          }
+        }
+      }
+    },
+    "Cosy verlichting bij aanzetten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cosy lighting when turned on"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambiance cosy à l'allumage"
+          }
+        }
+      }
+    },
+    "De TV weigert de sleutel. Controleer de vooraf gedeelde sleutel (PSK).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The TV rejects the key. Check the pre-shared key (PSK)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le téléviseur refuse la clé. Vérifiez la clé pré-partagée (PSK)."
+          }
+        }
+      }
+    },
+    "De app werkt met de TV-box van Telenet en BASE op het EOS/Horizon-platform (de Arris DCX960 en de Humax 2008C). Oudere Digicorders worden niet ondersteund.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app works with the Telenet and BASE TV box on the EOS/Horizon platform (the Arris DCX960 and the Humax 2008C). Older Digicorders are not supported."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'app fonctionne avec le décodeur Telenet et BASE de la plateforme EOS/Horizon (Arris DCX960 et Humax 2008C). Les anciens Digicorders ne sont pas pris en charge."
+          }
+        }
+      }
+    },
+    "De box gaat niet aan vanuit de app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The box won't turn on from the app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le décodeur ne s'allume pas depuis l'app"
+          }
+        }
+      }
+    },
+    "De server van je tv-aanbieder heeft een probleem (fout %@). Probeer het straks opnieuw.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your TV provider's server has a problem (error %@). Please try again later."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur de votre opérateur TV rencontre un problème (erreur %@). Réessayez plus tard."
+          }
+        }
+      }
+    },
+    "De server weigerde het verzoek (fout %@%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server refused the request (error %@%@)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur a refusé la demande (erreur %@%@)."
+          }
+        }
+      }
+    },
+    "De verbinding duurde te lang. Probeer het opnieuw.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection took too long. Please try again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion a pris trop de temps. Réessayez."
+          }
+        }
+      }
+    },
+    "Demomodus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo mode"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode démo"
+          }
+        }
+      }
+    },
+    "Demomodus: er gaat niets naar een echte TV-box.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo mode: nothing is sent to a real TV box."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode démo : rien n'est envoyé à un vrai décodeur."
+          }
+        }
+      }
+    },
+    "Deze app is onafhankelijk en niet verbonden aan Telenet, BASE of Liberty Global. Ze gebruikt hetzelfde cloudplatform als de tv-app van je aanbieder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app is independent and not affiliated with Telenet, BASE or Liberty Global. It uses the same cloud platform as your provider's TV app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette app est indépendante et sans lien avec Telenet, BASE ou Liberty Global. Elle utilise la même plateforme cloud que l'app TV de votre opérateur."
+          }
+        }
+      }
+    },
+    "Druk op ${button}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press ${button}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuyer sur ${button}"
+          }
+        }
+      }
+    },
+    "Druk op een toets": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press a button"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuyer sur une touche"
+          }
+        }
+      }
+    },
+    "Een opname plannen doe je met de opnametoets (●) terwijl je naar het programma kijkt, of via de gids op je TV-box.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To schedule a recording, use the record button (●) while watching the programme, or the guide on your TV box."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour programmer un enregistrement, utilisez la touche d'enregistrement (●) pendant le programme, ou le guide de votre décodeur."
+          }
+        }
+      }
+    },
+    "Enkel favorieten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favourites only"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favoris uniquement"
+          }
+        }
+      }
+    },
+    "Er is geen TV-box gevonden op je account.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No TV box was found on your account."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun décodeur trouvé sur votre compte."
+          }
+        }
+      }
+    },
+    "Er is geen compatibele TV-box gekoppeld aan dit account.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No compatible TV box is linked to this account."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun décodeur compatible n'est lié à ce compte."
+          }
+        }
+      }
+    },
+    "Favoriet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favourite"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favori"
+          }
+        }
+      }
+    },
+    "Favorieten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favourites"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favoris"
+          }
+        }
+      }
+    },
+    "Gebruik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Using the app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisation"
+          }
+        }
+      }
+    },
+    "Gebruik dit token": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use this token"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser ce jeton"
+          }
+        }
+      }
+    },
+    "Gebruik het cijferklavier om van zender te wisselen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the number pad to change channels."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez le pavé numérique pour changer de chaîne."
+          }
+        }
+      }
+    },
+    "Geen TV-box": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No TV box"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun décodeur"
+          }
+        }
+      }
+    },
+    "Geen TV-box gevonden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No TV box found"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun décodeur trouvé"
+          }
+        }
+      }
+    },
+    "Geen internetverbinding. Controleer je wifi of mobiele data.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No internet connection. Check your Wi-Fi or mobile data."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de connexion Internet. Vérifiez votre Wi-Fi ou vos données mobiles."
+          }
+        }
+      }
+    },
+    "Geen programma-info": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No programme info"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas d'infos programme"
+          }
+        }
+      }
+    },
+    "Geen zenders geladen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No channels loaded"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune chaîne chargée"
+          }
+        }
+      }
+    },
+    "Gemaakt door": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made by"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créé par"
+          }
+        }
+      }
+    },
+    "Gepauzeerd of hervat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused or resumed."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mis en pause ou repris."
+          }
+        }
+      }
+    },
+    "Gepland": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scheduled"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programmé"
+          }
+        }
+      }
+    },
+    "Geselecteerde box": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected box"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Décodeur sélectionné"
+          }
+        }
+      }
+    },
+    "Gids": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guide"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guide"
+          }
+        }
+      }
+    },
+    "Het aanmelden lukt niet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signing in doesn't work"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion échoue"
+          }
+        }
+      }
+    },
+    "Het volume zit in je tv of soundbar, niet in de TV-box. Heb je een Sony Bravia, stel hem dan in bij Instellingen: dan verschijnen er volumeknoppen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume is handled by your TV or soundbar, not the TV box. If you have a Sony Bravia, set it up in Settings and volume buttons will appear."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le volume est géré par votre téléviseur ou votre barre de son, pas par le décodeur. Si vous avez un Sony Bravia, configurez-le dans Réglages : des boutons de volume apparaîtront."
+          }
+        }
+      }
+    },
+    "Hoe meld ik me aan?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do I sign in?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment me connecter ?"
+          }
+        }
+      }
+    },
+    "Homey": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey"
+          }
+        }
+      }
+    },
+    "Homey antwoordde met fout %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey replied with error %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey a répondu avec l'erreur %@."
+          }
+        }
+      }
+    },
+    "Homey niet bereikbaar: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey unreachable: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey injoignable : %@"
+          }
+        }
+      }
+    },
+    "Homey-flow gestart.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey flow started."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flow Homey lancé."
+          }
+        }
+      }
+    },
+    "Houd je beginscherm ingedrukt, tik op + en zoek Belgian TV Remote. De widgets hebben knoppen voor aan/uit, zender +/− en pauze, en je favoriete zenders. Op het toegangsscherm kun je een aan/uit-knop plaatsen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch and hold your Home Screen, tap + and search for Belgian TV Remote. The widgets have buttons for power, channel +/− and pause, plus your favourite channels. You can add a power button to the Lock Screen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenez le doigt sur l'écran d'accueil, touchez + et cherchez Belgian TV Remote. Les widgets offrent marche/arrêt, chaîne +/−, pause et vos chaînes favorites. Vous pouvez ajouter un bouton marche/arrêt à l'écran verrouillé."
+          }
+        }
+      }
+    },
+    "Hulp": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aide"
+          }
+        }
+      }
+    },
+    "Hulp en veelgestelde vragen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help & FAQ"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aide et FAQ"
+          }
+        }
+      }
+    },
+    "IP-adres, bv. 192.168.1.50": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IP address, e.g. 192.168.1.50"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse IP, p. ex. 192.168.1.50"
+          }
+        }
+      }
+    },
+    "In de demomodus zie je hoe de app werkt zonder account. Er gaat niets naar een echte TV-box. Meld je af in Instellingen om de demo te stoppen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo mode shows how the app works without an account. Nothing is sent to a real TV box. Sign out in Settings to stop the demo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le mode démo montre le fonctionnement de l'app sans compte. Rien n'est envoyé à un vrai décodeur. Déconnectez-vous dans Réglages pour arrêter la démo."
+          }
+        }
+      }
+    },
+    "Info": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Info"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Info"
+          }
+        }
+      }
+    },
+    "Ingang van de TV-box": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV box input"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrée du décodeur"
+          }
+        }
+      }
+    },
+    "Installeer de Watch-app via de Watch-app op je iPhone. Je Watch stuurt de toetsen door via je iPhone, die daarvoor in de buurt moet zijn.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install the Watch app from the Watch app on your iPhone. Your Watch sends button presses through your iPhone, which needs to be nearby."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installez l'app Watch depuis l'app Watch de votre iPhone. Votre montre transmet les touches via votre iPhone, qui doit être à proximité."
+          }
+        }
+      }
+    },
+    "Instellingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages"
+          }
+        }
+      }
+    },
+    "Je TV-box staat in diepe stand-by (eco) en is niet verbonden met de cloud van je tv-aanbieder, dus de app kan hem niet aanzetten. Zet hem aan met de gewone afstandsbediening. Wil je hem voortaan ook vanuit de app kunnen aanzetten, kies dan in de instellingen van de TV-box een energiestand waarbij hij verbonden blijft (actieve stand-by).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your TV box is in deep standby (eco) and isn't connected to your provider's cloud, so the app can't turn it on. Use the regular remote. To turn it on from the app in future, choose a power setting on the TV box that keeps it connected (active standby)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre décodeur est en veille profonde (éco) et n'est pas connecté au cloud de votre opérateur : l'app ne peut pas l'allumer. Utilisez la télécommande habituelle. Pour pouvoir l'allumer depuis l'app, choisissez dans les réglages du décodeur un mode d'énergie qui reste connecté (veille active)."
+          }
+        }
+      }
+    },
+    "Je bent niet aangemeld. Open de app en meld je aan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're not signed in. Open the app and sign in."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous n'êtes pas connecté. Ouvrez l'app et connectez-vous."
+          }
+        }
+      }
+    },
+    "Je sessie is verlopen of ongeldig. Meld je opnieuw aan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your session has expired or is invalid. Please sign in again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre session a expiré ou n'est pas valide. Reconnectez-vous."
+          }
+        }
+      }
+    },
+    "Je sessie is verlopen. Meld je opnieuw aan in de app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your session has expired. Sign in again in the app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre session a expiré. Reconnectez-vous dans l'app."
+          }
+        }
+      }
+    },
+    "Je tv-aanbieder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your TV provider"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre opérateur TV"
+          }
+        }
+      }
+    },
+    "Je tv-aanbieder heeft zijn diensten gewijzigd. Kijk of er een update van de app is.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your TV provider changed its services. Check whether an app update is available."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre opérateur TV a modifié ses services. Vérifiez si une mise à jour de l'app est disponible."
+          }
+        }
+      }
+    },
+    "Kan ik het volume regelen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can I control the volume?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puis-je régler le volume ?"
+          }
+        }
+      }
+    },
+    "Kies je tv-aanbieder en tik op Aanmelden. Je meldt je aan op de gewone website van je aanbieder; de app bewaart enkel een sessietoken in de Keychain van je iPhone, nooit je wachtwoord.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose your TV provider and tap Sign in. You sign in on your provider's regular website; the app only keeps a session token in your iPhone's Keychain, never your password."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez votre opérateur TV et touchez Se connecter. Vous vous connectez sur le site habituel de votre opérateur ; l'app ne conserve qu'un jeton de session dans le trousseau de votre iPhone, jamais votre mot de passe."
+          }
+        }
+      }
+    },
+    "Kijk bovenaan of het bolletje groen is. Is het grijs, dan is de verbinding weg: ga naar Instellingen en tik op \"Opnieuw verbinden\". Een trage mobiele verbinding kan ook vertraging geven.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check that the dot at the top is green. If it's grey, the connection is lost: go to Settings and tap \"Reconnect\". A slow mobile connection can also cause delays."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez que le point en haut est vert. S'il est gris, la connexion est perdue : allez dans Réglages et touchez « Reconnecter ». Une connexion mobile lente peut aussi causer des retards."
+          }
+        }
+      }
+    },
+    "Klaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Knoppen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buttons"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boutons"
+          }
+        }
+      }
+    },
+    "Kon geen verbinding maken met je TV-box (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't connect to your TV box (%@)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de se connecter à votre décodeur (%@)."
+          }
+        }
+      }
+    },
+    "Links": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gauche"
+          }
+        }
+      }
+    },
+    "Live tv": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live TV"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV en direct"
+          }
+        }
+      }
+    },
+    "Lukt aanmelden niet? Meld je op je computer aan op %@, open de ontwikkelaarstools (tabblad Netwerk) en zoek het verzoek \"authorization/refresh\". Kopieer de waarde van \"refreshToken\" uit het antwoord.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't sign in? Sign in on %@ on your computer, open the developer tools (Network tab) and find the \"authorization/refresh\" request. Copy the value of \"refreshToken\" from the response."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de vous connecter ? Connectez-vous sur %@ depuis votre ordinateur, ouvrez les outils de développement (onglet Réseau) et cherchez la requête « authorization/refresh ». Copiez la valeur de « refreshToken » dans la réponse."
+          }
+        }
+      }
+    },
+    "Meld je aan in de app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in in the app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez-vous dans l'app"
+          }
+        }
+      }
+    },
+    "Menu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu"
+          }
+        }
+      }
+    },
+    "Moet ik op hetzelfde wifi zitten?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do I need to be on the same Wi-Fi?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dois-je être sur le même Wi-Fi ?"
+          }
+        }
+      }
+    },
+    "Navigatie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigation"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigation"
+          }
+        }
+      }
+    },
+    "Nee. De app praat met je TV-box via de cloud van je aanbieder, net als \"Bekijk op TV\" in hun eigen app. Enkel de optionele Sony Bravia-bediening werkt alleen op je thuiswifi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No. The app talks to your TV box through your provider's cloud, just like \"Watch on TV\" in their own app. Only the optional Sony Bravia control requires your home Wi-Fi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non. L'app communique avec votre décodeur via le cloud de votre opérateur, comme « Regarder sur la TV » dans leur propre app. Seul le contrôle Sony Bravia optionnel nécessite votre Wi-Fi domestique."
+          }
+        }
+      }
+    },
+    "Niet verbonden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not connected"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non connecté"
+          }
+        }
+      }
+    },
+    "Niet wijzigen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't change"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne pas modifier"
+          }
+        }
+      }
+    },
+    "Nog geen opnames": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No recordings yet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun enregistrement"
+          }
+        }
+      }
+    },
+    "Nu bezig": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On now"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En cours"
+          }
+        }
+      }
+    },
+    "Nu kijken op %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch now on %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regarder maintenant sur %@"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Offline": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hors ligne"
+          }
+        }
+      }
+    },
+    "Omhoog": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haut"
+          }
+        }
+      }
+    },
+    "Omlaag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Down"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bas"
+          }
+        }
+      }
+    },
+    "Onbekend": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inconnu"
+          }
+        }
+      }
+    },
+    "Onbekend commando.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown command."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commande inconnue."
+          }
+        }
+      }
+    },
+    "Onder Opnames zie je je opnames in de cloud. Tik erop om ze af te spelen op de gekozen TV-box. Een nieuwe opname maak je met de opnametoets terwijl je kijkt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordings shows your cloud recordings. Tap one to play it on the selected TV box. To make a new recording, press the record button while watching."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrements affiche vos enregistrements dans le cloud. Touchez-en un pour le lire sur le décodeur choisi. Pour enregistrer, utilisez la touche d'enregistrement pendant le programme."
+          }
+        }
+      }
+    },
+    "Ondertitels": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subtitles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sous-titres"
+          }
+        }
+      }
+    },
+    "Onverwacht antwoord van de server. Probeer het opnieuw.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unexpected response from the server. Please try again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réponse inattendue du serveur. Réessayez."
+          }
+        }
+      }
+    },
+    "Op de TV: Instellingen → Netwerk → Thuisnetwerk → IP-besturing. Kies bij Authenticatie \"Normaal en vooraf gedeelde sleutel\", vul een sleutel in en zet \"Op afstand starten\" aan. Werkt alleen als je iPhone op je thuiswifi zit. Geef de TV in je router liefst een vast IP-adres.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the TV: Settings → Network → Home network → IP control. Under Authentication choose \"Normal and Pre-Shared Key\", enter a key and turn on \"Remote start\". Only works when your iPhone is on your home Wi-Fi. Ideally give the TV a fixed IP address in your router."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur le téléviseur : Réglages → Réseau → Réseau domestique → Contrôle IP. Sous Authentification, choisissez « Normale et clé pré-partagée », saisissez une clé et activez « Démarrage à distance ». Fonctionne uniquement si votre iPhone est sur votre Wi-Fi domestique. Donnez de préférence une adresse IP fixe au téléviseur dans votre routeur."
+          }
+        }
+      }
+    },
+    "Open de afstandsbediening": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the remote"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir la télécommande"
+          }
+        }
+      }
+    },
+    "Opnames": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordings"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrements"
+          }
+        }
+      }
+    },
+    "Opnames niet beschikbaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordings unavailable"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrements indisponibles"
+          }
+        }
+      }
+    },
+    "Opnemen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer"
+          }
+        }
+      }
+    },
+    "Opnieuw proberen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayer"
+          }
+        }
+      }
+    },
+    "Opnieuw verbinden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnect"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnecter"
+          }
+        }
+      }
+    },
+    "Opties": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options"
+          }
+        }
+      }
+    },
+    "Over": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À propos"
+          }
+        }
+      }
+    },
+    "Pauze": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "Pauzeert of hervat wat er op de TV-box speelt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauses or resumes what's playing on the TV box."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met en pause ou reprend la lecture sur le décodeur."
+          }
+        }
+      }
+    },
+    "Privacybeleid": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politique de confidentialité"
+          }
+        }
+      }
+    },
+    "Probeer de demo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try the demo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essayer la démo"
+          }
+        }
+      }
+    },
+    "Probeer eerst opnieuw met een goede internetverbinding. Lukt het nog niet, gebruik dan \"Token handmatig invoeren\": meld je op je computer aan op de website van je aanbieder, open de ontwikkelaarstools (tabblad Netwerk), zoek het verzoek \"authorization/refresh\" en kopieer de waarde van \"refreshToken\".": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First try again with a good internet connection. If it still fails, use \"Enter token manually\": sign in on your provider's website on your computer, open the developer tools (Network tab), find the \"authorization/refresh\" request and copy the value of \"refreshToken\"."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayez d'abord avec une bonne connexion Internet. Si cela échoue encore, utilisez « Saisir le jeton manuellement » : connectez-vous sur le site de votre opérateur depuis votre ordinateur, ouvrez les outils de développement (onglet Réseau), cherchez la requête « authorization/refresh » et copiez la valeur de « refreshToken »."
+          }
+        }
+      }
+    },
+    "Probeer later opnieuw of meld je opnieuw aan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again later or sign in again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayez plus tard ou reconnectez-vous."
+          }
+        }
+      }
+    },
+    "Programma's": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programmes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programmes"
+          }
+        }
+      }
+    },
+    "Programma's die je opneemt, verschijnen hier.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programmes you record will appear here."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les programmes que vous enregistrez apparaîtront ici."
+          }
+        }
+      }
+    },
+    "Rechts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Droite"
+          }
+        }
+      }
+    },
+    "Resultaten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Results"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Résultats"
+          }
+        }
+      }
+    },
+    "Schakelt je TV-box meteen naar een zender.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switches your TV box straight to a channel."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passe directement votre décodeur sur une chaîne."
+          }
+        }
+      }
+    },
+    "Siri en Opdrachten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri and Shortcuts"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri et Raccourcis"
+          }
+        }
+      }
+    },
+    "Slaapkamer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedroom"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chambre"
+          }
+        }
+      }
+    },
+    "Sony Bravia-TV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sony Bravia TV"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléviseur Sony Bravia"
+          }
+        }
+      }
+    },
+    "Speelt af op %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playing on %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture sur %@"
+          }
+        }
+      }
+    },
+    "Staat je box in diepe stand-by (eco), dan is hij niet met het internet verbonden en kan niemand hem op afstand aanzetten. Kies in de instellingen van de box een energiestand waarbij hij verbonden blijft (actieve stand-by).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If your box is in deep standby (eco), it isn't connected to the internet and can't be turned on remotely. In the box's settings, choose a power mode that keeps it connected (active standby)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si votre décodeur est en veille profonde (éco), il n'est pas connecté à Internet et ne peut pas être allumé à distance. Dans ses réglages, choisissez un mode d'énergie qui reste connecté (veille active)."
+          }
+        }
+      }
+    },
+    "Stand-by": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standby"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veille"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "Stop de demo en meld je aan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop the demo and sign in"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter la démo et se connecter"
+          }
+        }
+      }
+    },
+    "Straks %@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next %@: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ensuite %@ : %@"
+          }
+        }
+      }
+    },
+    "Stuurt één toets van de afstandsbediening naar je TV-box.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sends one remote button to your TV box."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoie une touche de la télécommande à votre décodeur."
+          }
+        }
+      }
+    },
+    "TV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV"
+          }
+        }
+      }
+    },
+    "TV aan of uit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV on or off"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV marche/arrêt"
+          }
+        }
+      }
+    },
+    "TV niet bereikbaar. Zit je iPhone op je thuiswifi en staat 'Op afstand starten' aan op de TV?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV not reachable. Is your iPhone on your home Wi-Fi and is 'Remote start' turned on on the TV?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléviseur injoignable. Votre iPhone est-il sur votre Wi-Fi domestique et « Démarrage à distance » est-il activé sur le téléviseur ?"
+          }
+        }
+      }
+    },
+    "TV-box": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV box"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Décodeur"
+          }
+        }
+      }
+    },
+    "TV-box aan/uit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV box on/off"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Décodeur marche/arrêt"
+          }
+        }
+      }
+    },
+    "TV-box is offline": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV box is offline"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le décodeur est hors ligne"
+          }
+        }
+      }
+    },
+    "TV-box staat in stand-by": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV box is in standby"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le décodeur est en veille"
+          }
+        }
+      }
+    },
+    "TV-boxen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV boxes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Décodeurs"
+          }
+        }
+      }
+    },
+    "TV-boxen ophalen…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fetching TV boxes…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche des décodeurs…"
+          }
+        }
+      }
+    },
+    "TV-fout %@%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV error %@%@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreur du téléviseur %@%@"
+          }
+        }
+      }
+    },
+    "Teletekst": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teletext"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télétexte"
+          }
+        }
+      }
+    },
+    "Terug": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour"
+          }
+        }
+      }
+    },
+    "Terugspoelen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rewind"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour rapide"
+          }
+        }
+      }
+    },
+    "Test nu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test now"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tester"
+          }
+        }
+      }
+    },
+    "Test verbinding": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test connection"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tester la connexion"
+          }
+        }
+      }
+    },
+    "Toets": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Button"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touche"
+          }
+        }
+      }
+    },
+    "Toetsen reageren traag of niet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buttons are slow or don't respond"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les touches réagissent lentement ou pas"
+          }
+        }
+      }
+    },
+    "Token handmatig invoeren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter token manually"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisir le jeton manuellement"
+          }
+        }
+      }
+    },
+    "Touchpad": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchpad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pavé tactile"
+          }
+        }
+      }
+    },
+    "Trillen bij toetsdruk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibrate on button press"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibrer à chaque touche"
+          }
+        }
+      }
+    },
+    "Tv-aanbieder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV provider"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opérateur TV"
+          }
+        }
+      }
+    },
+    "Vanaf iOS 18 kun je knoppen voor aan/uit, pauze en zender +/− aan het Bedieningspaneel toevoegen: open het Bedieningspaneel, houd lang ingedrukt en tik op \"Voeg een regelaar toe\".": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From iOS 18 you can add power, pause and channel +/− buttons to Control Centre: open Control Centre, touch and hold, then tap \"Add a Control\"."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depuis iOS 18, vous pouvez ajouter des boutons marche/arrêt, pause et chaîne +/− au Centre de contrôle : ouvrez-le, maintenez le doigt, puis touchez « Ajouter une commande »."
+          }
+        }
+      }
+    },
+    "Veeg in de gids of de zenderlijst over een zender om hem aan je favorieten toe te voegen. Favorieten verschijnen bovenaan de bediening, in de widget, op je Apple Watch en bij Siri.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe a channel in the guide or channel list to add it to your favourites. Favourites appear at the top of the remote, in the widget, on your Apple Watch and in Siri."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balayez une chaîne dans le guide ou la liste des chaînes pour l'ajouter à vos favoris. Les favoris apparaissent en haut de la télécommande, dans le widget, sur votre Apple Watch et dans Siri."
+          }
+        }
+      }
+    },
+    "Veeg in de gids over een zender om een favoriet toe te voegen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe a channel in the guide to add a favourite."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balayez une chaîne dans le guide pour ajouter un favori."
+          }
+        }
+      }
+    },
+    "Veeg om te navigeren · tik voor OK": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe to navigate · tap for OK"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balayez pour naviguer · touchez pour OK"
+          }
+        }
+      }
+    },
+    "Verbinden met je TV-box…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting to your TV box…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion à votre décodeur…"
+          }
+        }
+      }
+    },
+    "Verbinden…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion…"
+          }
+        }
+      }
+    },
+    "Verbinding": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion"
+          }
+        }
+      }
+    },
+    "Verbonden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecté"
+          }
+        }
+      }
+    },
+    "Verbonden: TV staat aan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected: TV is on."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecté : le téléviseur est allumé."
+          }
+        }
+      }
+    },
+    "Verbonden: TV staat in stand-by.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected: TV is in standby."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecté : le téléviseur est en veille."
+          }
+        }
+      }
+    },
+    "Versie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        }
+      }
+    },
+    "Verwijder uit favorieten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from favourites"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer des favoris"
+          }
+        }
+      }
+    },
+    "Voeg favorieten toe in de app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add favourites in the app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez des favoris dans l'app."
+          }
+        }
+      }
+    },
+    "Voeg toe aan favorieten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to favourites"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter aux favoris"
+          }
+        }
+      }
+    },
+    "Volgende zender": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next channel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaîne suivante"
+          }
+        }
+      }
+    },
+    "Vooraf gedeelde sleutel (PSK)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pre-shared key (PSK)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé pré-partagée (PSK)"
+          }
+        }
+      }
+    },
+    "Vooruitspoelen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fast forward"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avance rapide"
+          }
+        }
+      }
+    },
+    "Vorige zender": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous channel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaîne précédente"
+          }
+        }
+      }
+    },
+    "Vul eerst een geldige Homey-webhook-URL in (https://…).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First enter a valid Homey webhook URL (https://…)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez d'abord une URL de webhook Homey valide (https://…)."
+          }
+        }
+      }
+    },
+    "Vul het IP-adres en de sleutel van je TV in bij Instellingen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter your TV's IP address and key in Settings."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez l'adresse IP et la clé de votre téléviseur dans Réglages."
+          }
+        }
+      }
+    },
+    "Wanneer de gekozen TV-box aangaat (van stand-by naar aan), start de app je Homey-flow via een webhook — bv. spots op 20% en de Hue-lampen aan. Werkt terwijl de app open is, ook als je de box met de gewone afstandsbediening aanzet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When the selected TV box turns on (from standby), the app starts your Homey flow through a webhook — e.g. spotlights at 20% and the Hue lights on. Works while the app is open, also when you turn the box on with the regular remote."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand le décodeur choisi s'allume (depuis la veille), l'app lance votre flow Homey via un webhook — p. ex. spots à 20 % et lampes Hue allumées. Fonctionne tant que l'app est ouverte, même si vous allumez le décodeur avec la télécommande habituelle."
+          }
+        }
+      }
+    },
+    "Welke TV-boxen werken met de app?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which TV boxes work with the app?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quels décodeurs fonctionnent avec l'app ?"
+          }
+        }
+      }
+    },
+    "Werkt met TV-boxen op het EOS/Horizon-platform. De app verbindt via de cloud van je aanbieder, dus je hoeft niet op hetzelfde wifi-netwerk te zitten. Je wachtwoord wordt nooit door de app bewaard, enkel een sessietoken in de Keychain. Dit is geen officiële app van je tv-aanbieder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Works with TV boxes on the EOS/Horizon platform. The app connects through your provider's cloud, so you don't need to be on the same Wi-Fi network. The app never stores your password, only a session token in the Keychain. This is not an official app from your TV provider."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonctionne avec les décodeurs de la plateforme EOS/Horizon. L'app se connecte via le cloud de votre opérateur : inutile d'être sur le même réseau Wi-Fi. L'app ne conserve jamais votre mot de passe, seulement un jeton de session dans le trousseau. Ceci n'est pas une app officielle de votre opérateur TV."
+          }
+        }
+      }
+    },
+    "Widgets": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets"
+          }
+        }
+      }
+    },
+    "Widgets, Siri en Watch": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets, Siri and Watch"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets, Siri et Watch"
+          }
+        }
+      }
+    },
+    "Wissen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer"
+          }
+        }
+      }
+    },
+    "Woonkamer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Living room"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salon"
+          }
+        }
+      }
+    },
+    "Wordt opgenomen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement en cours"
+          }
+        }
+      }
+    },
+    "Zeg bijvoorbeeld \"Zet Eén op met Belgian TV Remote\" of \"Pauzeer de tv met Belgian TV Remote\". In de Opdrachten-app vind je alle acties om zelf automatiseringen te maken.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say for example \"Put on Eén with Belgian TV Remote\" or \"Pause the TV with Belgian TV Remote\". The Shortcuts app has all actions so you can build your own automations."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dites par exemple « Mets La Une avec Belgian TV Remote » ou « Mets la télé en pause avec Belgian TV Remote ». L'app Raccourcis propose toutes les actions pour créer vos propres automatisations."
+          }
+        }
+      }
+    },
+    "Zender": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Channel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaîne"
+          }
+        }
+      }
+    },
+    "Zender +": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Channel +"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaîne +"
+          }
+        }
+      }
+    },
+    "Zender kiezen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose channel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir une chaîne"
+          }
+        }
+      }
+    },
+    "Zender omhoog": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Channel up"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaîne suivante"
+          }
+        }
+      }
+    },
+    "Zender omlaag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Channel down"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaîne précédente"
+          }
+        }
+      }
+    },
+    "Zender −": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Channel −"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaîne −"
+          }
+        }
+      }
+    },
+    "Zenders": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Channels"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaînes"
+          }
+        }
+      }
+    },
+    "Zet ${channel} op": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put on ${channel}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre ${channel}"
+          }
+        }
+      }
+    },
+    "Zet je TV-box aan of in stand-by.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turns your TV box on or puts it in standby."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allume votre décodeur ou le met en veille."
+          }
+        }
+      }
+    },
+    "Zoek in opnames": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search recordings"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher dans les enregistrements"
+          }
+        }
+      }
+    },
+    "Zoek zender of nummer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search channel or number"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chercher une chaîne ou un numéro"
+          }
+        }
+      }
+    },
+    "Zoek zender of programma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search channel or programme"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chercher une chaîne ou un programme"
+          }
+        }
+      }
+    },
+    "je TV-box": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your TV box"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "votre décodeur"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

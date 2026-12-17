@@ -24,7 +24,7 @@ struct RemoteButton: View {
             .background(tint, in: Circle())
         }
         .buttonStyle(PressableStyle())
-        .accessibilityLabel(title ?? key.rawValue)
+        .accessibilityLabel(Text(LocalizedStringKey(title ?? key.rawValue)))
     }
 }
 

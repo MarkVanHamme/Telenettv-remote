@@ -14,6 +14,8 @@ struct RemoteView: View {
                 VStack(spacing: 22) {
                     statusCard
 
+                    FavoritesRow()
+
                     if bravia.isConfigured {
                         BraviaRow()
                     }
@@ -111,8 +113,8 @@ struct RemoteView: View {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text("""
-                Je TV-box staat in diepe stand-by (eco) en is niet verbonden met de Telenet-cloud, \
-                dus de app kan hem niet aanzetten. Zet hem aan met de gewone afstandsbediening. \
+                Je TV-box staat in diepe stand-by (eco) en is niet verbonden met de cloud van je \
+                tv-aanbieder, dus de app kan hem niet aanzetten. Zet hem aan met de gewone afstandsbediening. \
                 Wil je hem voortaan ook vanuit de app kunnen aanzetten, kies dan in de instellingen \
                 van de TV-box een energiestand waarbij hij verbonden blijft (actieve stand-by).
                 """)
@@ -150,7 +152,7 @@ struct RemoteView: View {
                 Circle()
                     .fill(statusColor)
                     .frame(width: 8, height: 8)
-                Text(remote.selectedBox?.name ?? "Geen TV-box")
+                Text(remote.selectedBox?.name ?? String(localized: "Geen TV-box"))
                     .font(.headline)
                     .foregroundStyle(.primary)
                 if remote.boxes.count > 1 {
@@ -229,12 +231,12 @@ struct RemoteView: View {
     }
 
     private var nowPlayingTitle: String {
-        if !remote.mqttConnected { return "Verbinden…" }
-        if remote.selectedPowerState == .standby { return "TV-box staat in stand-by" }
-        if remote.selectedPowerState == .offline { return "TV-box is offline" }
+        if !remote.mqttConnected { return String(localized: "Verbinden…") }
+        if remote.selectedPowerState == .standby { return String(localized: "TV-box staat in stand-by") }
+        if remote.selectedPowerState == .offline { return String(localized: "TV-box is offline") }
         if let channel = remote.currentChannel { return "\(channel.number). \(channel.name)" }
         if let id = remote.selectedBoxId, let app = remote.nowPlaying[id]?.appName { return app }
-        return remote.selectedBox?.name ?? "Telenet TV-box"
+        return remote.selectedBox?.name ?? String(localized: "TV-box")
     }
 
     private var nowPlayingSubtitle: String {
@@ -242,7 +244,7 @@ struct RemoteView: View {
         return "\(box.modelDescription) · \(remote.selectedPowerState.label)"
     }
 
-    private func bigAction(_ title: String, _ symbol: String, action: @escaping () -> Void) -> some View {
+    private func bigAction(_ title: LocalizedStringKey, _ symbol: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(title, systemImage: symbol)
                 .font(.headline)

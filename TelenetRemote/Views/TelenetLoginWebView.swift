@@ -1,12 +1,11 @@
 import SwiftUI
 import WebKit
 
-/// Toont de officiële Telenet TV-website. Je meldt je daar aan met je Telenet-login;
-/// zodra de site een `refreshToken` van het Telenet-platform ontvangt, pikt de app dat op.
+/// Toont de officiële website van je tv-aanbieder. Je meldt je daar aan met je eigen login;
+/// zodra de site een `refreshToken` van het platform ontvangt, pikt de app dat op.
 /// Je wachtwoord passeert nooit langs de app zelf.
 struct TelenetLoginWebView: UIViewRepresentable {
-    static let startURL = URL(string: "https://www.telenet.tv/")!
-
+    let startURL: URL
     let onToken: (String) -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(onToken: onToken) }
@@ -22,11 +21,11 @@ struct TelenetLoginWebView: UIViewRepresentable {
         config.websiteDataStore = .default()
 
         let webView = WKWebView(frame: .zero, configuration: config)
-        // De Telenet TV-site verwijst mobiele browsers door naar de App Store;
+        // De tv-site verwijst mobiele browsers door naar de App Store;
         // met een desktop-user-agent krijg je de gewone loginpagina.
         webView.customUserAgent =
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15"
-        webView.load(URLRequest(url: Self.startURL))
+        webView.load(URLRequest(url: startURL))
         return webView
     }
 

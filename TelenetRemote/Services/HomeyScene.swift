@@ -23,7 +23,7 @@ enum HomeyScene {
     /// Roept de webhook aan; geeft een leesbaar resultaat terug.
     @discardableResult
     static func trigger(tag: String? = nil) async -> String {
-        guard var url = webhookURL else { return "Vul eerst een geldige Homey-webhook-URL in (https://…)." }
+        guard var url = webhookURL else { return String(localized: "Vul eerst een geldige Homey-webhook-URL in (https://…).") }
         if let tag, var components = URLComponents(url: url, resolvingAgainstBaseURL: false) {
             components.queryItems = (components.queryItems ?? []) + [URLQueryItem(name: "tag", value: tag)]
             url = components.url ?? url
@@ -33,9 +33,9 @@ enum HomeyScene {
         do {
             let (_, response) = try await URLSession.shared.data(for: request)
             let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-            return (200..<300).contains(status) ? "Homey-flow gestart." : "Homey antwoordde met fout \(status)."
+            return (200..<300).contains(status) ? String(localized: "Homey-flow gestart.") : String(localized: "Homey antwoordde met fout \(String(status)).")
         } catch {
-            return "Homey niet bereikbaar: \(error.localizedDescription)"
+            return String(localized: "Homey niet bereikbaar: \(error.localizedDescription)")
         }
     }
 }

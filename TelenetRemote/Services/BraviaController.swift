@@ -15,7 +15,7 @@ final class BraviaController: ObservableObject {
     @Published var psk: String {
         didSet { Keychain.set(psk.isEmpty ? nil : psk, for: Self.pskKey) }
     }
-    /// HDMI-ingang van de Telenet-box; 0 = ingang niet wijzigen bij aanzetten.
+    /// HDMI-ingang van de TV-box; 0 = ingang niet wijzigen bij aanzetten.
     @Published var hdmiPort: Int {
         didSet { UserDefaults.standard.set(hdmiPort, forKey: Self.hdmiKey) }
     }
@@ -77,7 +77,7 @@ final class BraviaController: ObservableObject {
             let on = try await client.isPoweredOn()
             isOn = on
             lastError = nil
-            return on ? "Verbonden: TV staat aan." : "Verbonden: TV staat in stand-by."
+            return on ? String(localized: "Verbonden: TV staat aan.") : String(localized: "Verbonden: TV staat in stand-by.")
         } catch {
             return error.localizedDescription
         }
