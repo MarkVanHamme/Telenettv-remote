@@ -1,0 +1,24 @@
+DEMO MODE (no account needed)
+On the sign-in screen, tap "Try the demo" ("Probeer de demo" in Dutch, "Essayer la démo" in French). The app then shows two demo TV boxes with channels, a TV guide and recordings. Every screen and button works; in demo mode nothing is sent to a real set-top box. To leave the demo: Settings (gear icon) > "Stop the demo and sign in".
+
+WHAT THE APP DOES
+Belgian TV Remote is a remote control for set-top boxes on the EOS/Horizon platform used by the Belgian TV providers Telenet and BASE. Real use requires a TV subscription and set-top box from one of these providers, so we cannot provide a working demo account. The demo mode above covers all features.
+
+SIGN-IN
+Users sign in on their provider's own website (telenet.tv or base.tv) inside an in-app web view. The app only keeps the resulting session token in the Keychain; it never sees or stores the password.
+
+WIDGETS, CONTROLS, SIRI, WATCH
+- Home Screen / Lock Screen widget "Remote" with interactive buttons (power, play/pause, channel +/−, favourite channels).
+- Control Centre controls (iOS 18+): power, play/pause, channel up/down, open the app.
+- App Shortcuts, e.g. "Put on Eén with Belgian TV Remote", "Pause the TV with Belgian TV Remote".
+- Apple Watch app: sends button presses through the paired iPhone (WatchConnectivity).
+In demo mode these actions succeed without contacting any server.
+
+LOCAL NETWORK
+The local network permission is only requested when the user configures the optional Sony Bravia TV control in Settings (power and volume over the home network).
+
+DATA AND PRIVACY
+No own backend, no ads, no analytics, no tracking. All data stays on the device or goes directly to the user's TV provider. Privacy policy: see the Privacy Policy URL.
+
+TRADEMARKS
+The app is independent and not affiliated with Telenet, BASE or Liberty Global. Provider names are only used to state compatibility.

@@ -21,6 +21,6 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -project TelenetRemote.xcodeproj -scheme TelenetRemote \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning: .*(deprecated|unused)|BUILD" || true
           grep -q "BUILD SUCCEEDED" build.log || { grep -E "error" build.log | head -80; exit 1; }

@@ -1,0 +1,11 @@
+Version 1.1
+• Home Screen and Lock Screen widgets
+• Control Centre controls (iOS 18)
+• Siri and Shortcuts: choose a channel, power, pause
+• Apple Watch app
+• TV guide showing what's on now and next
+• Browse your recordings and play them on the TV
+• Favourites row with channel logos
+• iPad layout with the guide next to the remote
+• Now in French and English
+• Help page, clearer error messages and a demo mode

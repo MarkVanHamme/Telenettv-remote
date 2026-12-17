@@ -85,7 +85,7 @@ final class WatchSession: NSObject, ObservableObject, WCSessionDelegate {
             self.channelName = context["channel"] as? String ?? ""
             self.power = context["power"] as? String ?? ""
             self.loggedIn = context["loggedIn"] as? Bool ?? true
-            self.favorites = (context["favorites"] as? [[String: Any]] ?? []).compactMap { item in
+            self.favorites = (context["favorites"] as? [[String: Any]] ?? []).compactMap { (item: [String: Any]) -> Favorite? in
                 guard let id = item["id"] as? String, let name = item["name"] as? String else { return nil }
                 return Favorite(id: id, name: name, number: item["number"] as? Int ?? 0)
             }

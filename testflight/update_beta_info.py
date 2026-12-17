@@ -29,7 +29,7 @@ import jwt  # PyJWT
 API = "https://api.appstoreconnect.apple.com/v1"
 HERE = Path(__file__).resolve().parent
 # Talen waarvoor we altijd testinformatie zetten (naast de primaire taal van de app).
-EXTRA_LOCALES = ["nl-NL", "en-US"]
+EXTRA_LOCALES = ["nl-NL", "fr-FR", "en-US"]
 
 
 def token() -> str:
@@ -145,7 +145,7 @@ def update_build_notes(app_id: str, primary: str, number: str, info: dict) -> No
     }
     for locale in dict.fromkeys([primary, *existing]):
         base = texts_for(locale, info)["whatToTest"]
-        heading = "Nieuw in deze build:" if locale.startswith("nl") else "New in this build:"
+        heading = {"nl": "Nieuw in deze build:", "fr": "Nouveau dans cette version :"}.get(locale[:2], "New in this build:")
         whats_new = f"{heading}\n{changes}\n\n{base}" if changes else base
         attrs = {"whatsNew": whats_new[:4000]}
         if locale in existing:

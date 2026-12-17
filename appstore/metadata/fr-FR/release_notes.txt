@@ -1,0 +1,11 @@
+Version 1.1
+• Widgets pour l'écran d'accueil et l'écran verrouillé
+• Commandes dans le Centre de contrôle (iOS 18)
+• Siri et Raccourcis : choisir une chaîne, marche/arrêt, pause
+• App Apple Watch
+• Guide TV avec les programmes en cours et à venir
+• Vos enregistrements, à lancer sur la télé
+• Rangée de favoris avec logos
+• Affichage iPad avec le guide à côté de la télécommande
+• Désormais en français et en anglais
+• Page d'aide, messages d'erreur plus clairs et mode démo

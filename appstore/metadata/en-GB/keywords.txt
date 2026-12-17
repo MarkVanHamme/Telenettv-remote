@@ -1,0 +1,1 @@
+remote,tv,set-top box,decoder,channel,guide,recording,widget,siri,watch,ipad,belgium,zapper

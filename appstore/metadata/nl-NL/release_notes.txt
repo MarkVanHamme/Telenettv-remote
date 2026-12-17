@@ -1,0 +1,11 @@
+Versie 1.1
+• Widgets voor het beginscherm en toegangsscherm
+• Regelaars in het Bedieningspaneel (iOS 18)
+• Siri en Opdrachten: zender kiezen, aan/uit, pauze
+• Apple Watch-app
+• Programmagids met wat er nu en straks speelt
+• Je opnames bekijken en afspelen op de tv
+• Favorietenrij met zenderlogo's
+• iPad-weergave met de gids naast de bediening
+• Nu ook in het Frans en Engels
+• Hulp-pagina, duidelijkere foutmeldingen en een demomodus

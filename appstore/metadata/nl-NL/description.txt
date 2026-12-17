@@ -1,0 +1,29 @@
+Belgian TV Remote maakt van je iPhone, iPad en Apple Watch een volwaardige afstandsbediening voor je TV-box.
+
+ALLES BIJ DE HAND
+• Aan/uit, pijltjes en OK, of een touchpad met veeggebaren
+• Zender +/−, cijfers, terug, menu, gids, info, ondertitels en de gekleurde toetsen
+• Afspelen, pauzeren, spoelen en opnemen
+
+ZAPPEN ZONDER ZOEKEN
+• Programmagids: zie per zender wat er nu en straks speelt, en tik om meteen te schakelen
+• Favorietenrij met zenderlogo's bovenaan de bediening
+• Opnames: blader door je opnames in de cloud en speel ze af op je tv
+
+OVERAL BEDIENEN
+• Widgets voor je beginscherm en toegangsscherm, met knoppen
+• Regelaars in het Bedieningspaneel (iOS 18)
+• Siri en Opdrachten: "Zet Eén op met Belgian TV Remote"
+• Apple Watch-app
+• Op iPad staat de gids naast de bediening
+• Werkt via de cloud, dus ook buiten je wifi
+
+EXTRA
+• Meerdere TV-boxen in huis
+• Optioneel: Sony Bravia-tv aan/uit en volume, en een Homey-flow starten wanneer de box aangaat
+• Probeer alles eerst in de demomodus, zonder account
+
+VEREISTEN
+Je hebt een tv-abonnement nodig met een TV-box op het EOS/Horizon-platform (zoals bij Telenet en BASE: Arris DCX960 of Humax 2008C). Je meldt je aan op de website van je aanbieder; de app bewaart je wachtwoord nooit.
+
+Belgian TV Remote is een onafhankelijke app en niet verbonden aan Telenet, BASE of Liberty Global.

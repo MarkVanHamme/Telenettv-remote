@@ -28,7 +28,7 @@ jobs:
       - name: Build app
         run: |
           xcodebuild -project TelenetRemote.xcodeproj -scheme TelenetRemote \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
             -configuration Debug CODE_SIGNING_ALLOWED=NO build -quiet
       - name: Take screenshots (NL, FR, EN · iPhone en iPad)
         run: |
@@ -68,6 +68,24 @@ jobs:
           boot "iPhone 1[6-7] Pro Max \(" && run_device iphone
           xcrun simctl shutdown all || true
           boot "iPad Pro 13-inch" && run_device ipad
+          xcrun simctl shutdown all || true
+          # Apple Watch (de Watch-app toont de bediening; zonder iPhone-koppeling geen favorieten).
+          WATCH_APP=build/Build/Products/Debug-watchsimulator/TelenetRemoteWatch.app
+          WUDID=$(xcrun simctl list devices available | grep -E "Apple Watch (Ultra|Series)" | head -1 | grep -oE "[0-9A-F-]{36}")
+          if [ -n "$WUDID" ] && [ -d "$WATCH_APP" ]; then
+            xcrun simctl boot "$WUDID" || true
+            xcrun simctl bootstatus "$WUDID" -b
+            xcrun simctl install "$WUDID" "$WATCH_APP"
+            for LANG_CODE in nl fr en; do
+              mkdir -p "screenshots/$LANG_CODE/watch"
+              xcrun simctl terminate "$WUDID" be.telenetremote.app.watchkitapp 2>/dev/null || true
+              xcrun simctl launch "$WUDID" be.telenetremote.app.watchkitapp -AppleLanguages "($LANG_CODE)" || true
+              sleep 8
+              xcrun simctl io "$WUDID" screenshot "screenshots/$LANG_CODE/watch/1-bediening.png" || true
+            done
+          else
+            echo "Geen Watch-simulator of Watch-app gevonden; Watch-screenshots overgeslagen."
+          fi
           find screenshots -name "*.png" | sort
       - name: Commit screenshots
         run: |

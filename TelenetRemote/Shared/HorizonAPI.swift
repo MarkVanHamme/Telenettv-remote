@@ -376,7 +376,7 @@ actor HorizonAPI {
         } else {
             list = (json as? [[String: Any]]) ?? []
         }
-        return list.compactMap { r in
+        return list.compactMap { (r: [String: Any]) -> Recording? in
             guard let id = r["id"] as? String ?? r["episodeId"] as? String else { return nil }
             let type = (r["type"] as? String ?? "single").lowercased()
             let episode = r["mostRelevantEpisode"] as? [String: Any]

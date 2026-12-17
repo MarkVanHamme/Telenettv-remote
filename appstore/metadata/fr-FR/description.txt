@@ -1,0 +1,29 @@
+Belgian TV Remote transforme votre iPhone, iPad et Apple Watch en véritable télécommande pour votre décodeur TV.
+
+TOUT SOUS LA MAIN
+• Marche/arrêt, flèches et OK, ou un pavé tactile à balayer
+• Chaîne +/−, chiffres, retour, menu, guide, info, sous-titres et touches de couleur
+• Lecture, pause, avance et retour rapides, enregistrement
+
+ZAPPER SANS CHERCHER
+• Guide TV : voyez ce qui passe maintenant et ensuite sur chaque chaîne, touchez pour changer
+• Rangée de favoris avec logos en haut de la télécommande
+• Enregistrements : parcourez vos enregistrements dans le cloud et lancez-les sur la télé
+
+PARTOUT
+• Widgets pour l'écran d'accueil et l'écran verrouillé, avec boutons
+• Commandes dans le Centre de contrôle (iOS 18)
+• Siri et Raccourcis : « Mets La Une avec Belgian TV Remote »
+• App Apple Watch
+• Sur iPad, le guide s'affiche à côté de la télécommande
+• Fonctionne via le cloud, même hors de votre Wi-Fi
+
+EN PLUS
+• Plusieurs décodeurs dans la maison
+• En option : allumage et volume d'un téléviseur Sony Bravia, et lancement d'un flow Homey quand le décodeur s'allume
+• Essayez tout d'abord en mode démo, sans compte
+
+CONFIGURATION REQUISE
+Un abonnement TV avec un décodeur de la plateforme EOS/Horizon (comme chez Telenet et BASE : Arris DCX960 ou Humax 2008C). Vous vous connectez sur le site de votre opérateur ; l'app ne conserve jamais votre mot de passe.
+
+Belgian TV Remote est une app indépendante, sans lien avec Telenet, BASE ou Liberty Global.

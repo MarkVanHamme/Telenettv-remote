@@ -1,0 +1,1 @@
+afstandsbediening,tv,decoder,tvbox,zender,gids,opname,zappen,widget,siri,watch,ipad,remote
