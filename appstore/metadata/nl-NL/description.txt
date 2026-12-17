@@ -20,7 +20,7 @@ OVERAL BEDIENEN
 
 EXTRA
 • Meerdere TV-boxen in huis
-• Optioneel: Sony Bravia-tv aan/uit en volume, en een Homey-flow starten wanneer de box aangaat
+• Optioneel: je tv aan/uit en volume (Sony, Samsung, LG, Philips, Bang & Olufsen), en een Homey-flow starten wanneer de box aangaat
 • Probeer alles eerst in de demomodus, zonder account
 
 VEREISTEN

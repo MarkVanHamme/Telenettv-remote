@@ -3,13 +3,14 @@ import SwiftUI
 @main
 struct TelenetRemoteApp: App {
     @StateObject private var remote: RemoteController
-    @StateObject private var bravia = BraviaController()
+    @StateObject private var tv = TVController()
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
         // Instellingen en het sessietoken uit versie 1.0 delen met widgets en Siri.
         AppGroup.migrateFromStandardDefaults()
         Keychain.migrate("telenet.refreshToken")
+        HomeyScene.migrate()
         WatchBridge.shared.activate()
         _remote = StateObject(wrappedValue: RemoteController())
     }
@@ -18,14 +19,14 @@ struct TelenetRemoteApp: App {
         WindowGroup {
             ContentView()
                 .environmentObject(remote)
-                .environmentObject(bravia)
+                .environmentObject(tv)
                 .preferredColorScheme(.dark)
                 .tint(.accentColor)
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 remote.appBecameActive()
-                Task { await bravia.refreshStatus() }
+                Task { await tv.refreshStatus() }
             }
         }
     }

@@ -109,25 +109,44 @@ Je contactgegevens voor de beta-review en het feedback-adres zet je als GitHub-*
      van `refreshToken` uit het antwoord.
   4. Plak die in de app.
 
-## Sony Bravia-TV (optioneel)
+## Je tv bedienen (optioneel)
 
-Heb je een Sony Bravia (Android TV), dan kan de app ook de TV aan- en uitzetten, het volume
-regelen en dempen. Dat gaat rechtstreeks over je thuisnetwerk, dus je iPhone moet op je
-thuiswifi zitten.
+De app kan ook je tv zelf aan- en uitzetten, het volume regelen en dempen. Dat gaat
+rechtstreeks over je thuisnetwerk, dus je iPhone moet op je thuiswifi zitten. Zet het aan bij
+*Instellingen → Extra's → TV bedienen*, kies je merk en vul het IP-adres van de tv in (geef de
+tv in je router liefst een vast IP-adres).
 
-1. Op de TV: *Instellingen → Netwerk → Thuisnetwerk → IP-besturing*. Kies bij
-   *Authenticatie* "Normaal en vooraf gedeelde sleutel", vul een zelfgekozen sleutel in en
-   zet *Op afstand starten* aan (anders reageert de TV niet in stand-by).
-2. Geef de TV in je router liefst een vast IP-adres.
-3. In de app: *Instellingen → Sony Bravia-TV*: vul het IP-adres en de sleutel in, kies
-   eventueel op welke HDMI-ingang de Telenet-box zit en tik op *Test verbinding*.
+| Merk | Koppelen | Aanzetten | Volume en dempen |
+|---|---|---|---|
+| Sony Bravia (Android TV) | Zelfgekozen sleutel (PSK) op de tv | Ja (*Op afstand starten*) | Ja |
+| Samsung (Tizen, vanaf 2016) | Toestaan op het tv-scherm | Ja, als *Inschakelen met mobiel* aan staat | Ja |
+| LG (webOS) | Toestaan op het tv-scherm | Nee (gaat mee aan via HDMI-CEC/SIMPLINK) | Ja |
+| Philips (Android TV en ouder) | Pincode van het tv-scherm | Meestal (*Inschakelen met Wi-Fi*) | Ja |
+| Bang & Olufsen (BeoVision met BeoPlay) | Niet nodig | Beperkt | Ja |
+
+- **Sony**: *Instellingen → Netwerk → Thuisnetwerk → IP-besturing*. Kies bij *Authenticatie*
+  "Normaal en vooraf gedeelde sleutel", vul een sleutel in en zet *Op afstand starten* aan.
+  Optioneel schakelt de app bij aanzetten naar de HDMI-ingang van de TV-box.
+- **Samsung**: *Algemeen → Netwerk → Expertinstellingen*: zet *IP-afstandsbediening* en
+  *Inschakelen met mobiel* aan. Tik in de app op *Koppelen* en kies *Toestaan* op de tv.
+- **LG**: zet *Inschakelen via Wi-Fi* / *LG Connect Apps* aan. Tik op *Koppelen* en aanvaard
+  de vraag op de tv.
+- **Philips**: tik op *Koppelen* en vul de pincode in die op de tv verschijnt.
+- **Bang & Olufsen**: enkel het IP-adres invullen.
 
 Bovenaan de afstandsbediening verschijnt dan een TV-rij met aan/uit, dempen en volume.
+Enkel Sony is getest met een echte tv; de andere merken volgen de protocollen die ook
+Home Assistant gebruikt.
+
+## Homey (optioneel)
+
+Zet het aan bij *Instellingen → Extra's → Homey*. Wanneer de gekozen TV-box aangaat, start de
+app een Homey-flow via een webhook (bv. cosy verlichting).
 
 ## Beperkingen
 
-- **Volume** wordt door je TV/soundbar geregeld, niet door de TV-box. Met een Sony Bravia
-  kan de app dat wel (zie hieronder); voor andere TV's zitten die toetsen niet in de app.
+- **Volume** wordt door je TV/soundbar geregeld, niet door de TV-box. De app kan het volume
+  regelen als je je tv instelt bij *TV bedienen* (zie hierboven).
 - Werkt met TV-boxen op het EOS/Horizon-platform (Telenet, BASE). Oudere Digicorders of boxen op
   Android TV worden niet ondersteund.
 - Dit is geen officiële app van Telenet of BASE. De gebruikte cloud-API is niet publiek
@@ -146,7 +165,8 @@ TelenetRemote/
   Intents/                      App Shortcuts (Siri-zinnen) + vertalingen
   Services/RemoteController.swift  App-state, toetsen versturen, status, gids, opnames
   Services/WatchBridge.swift    Verbinding met de Apple Watch
-  Services/Bravia*.swift        Sony Bravia IP-besturing (aan/uit, ingang, volume)
+  Services/TV*.swift            TV-bediening: Samsung, LG, Philips, Bang & Olufsen
+  Services/BraviaClient.swift   Sony Bravia IP-besturing (aan/uit, ingang, volume)
   Views/                        SwiftUI-schermen (bediening, gids, opnames, hulp, ...)
 Widgets/                        WidgetKit-extensie: widgets + Bedieningspaneel-regelaars
 Watch/                          watchOS-app

@@ -15,7 +15,7 @@ WIDGETS, CONTROLS, SIRI, WATCH
 In demo mode these actions succeed without contacting any server.
 
 LOCAL NETWORK
-The local network permission is only requested when the user configures the optional Sony Bravia TV control in Settings (power and volume over the home network).
+The local network permission is only requested when the user turns on the optional TV control in Settings (Extras → TV control) for a Sony, Samsung, LG, Philips or Bang & Olufsen TV (power and volume over the home network).
 
 DATA AND PRIVACY
 No own backend, no ads, no analytics, no tracking. All data stays on the device or goes directly to the user's TV provider. Privacy policy: see the Privacy Policy URL.

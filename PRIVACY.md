@@ -22,8 +22,9 @@ app, niet verbonden aan Telenet, BASE of Liberty Global.
 - **Apple Watch**: je Watch stuurt de toetsen die je indrukt via Apple's beveiligde verbinding
   tussen Watch en iPhone naar de app op je iPhone. De iPhone stuurt je box-naam en favoriete
   zenders terug naar de Watch.
-- **Sony Bravia-tv (optioneel)**: het IP-adres van je tv en de sleutel die je zelf kiest,
-  blijven op je toestel. De app praat enkel over je thuisnetwerk met je tv.
+- **Bediening van je tv (optioneel)**: het IP-adres van je tv en de sleutel of koppeling
+  (Sony, Samsung, LG, Philips, Bang & Olufsen) blijven op je toestel. De app praat enkel over
+  je thuisnetwerk met je tv.
 - **Homey (optioneel)**: de webhook-URL die je zelf invult, blijft op je toestel. De app roept
   die enkel aan wanneer jij dat instelt (bv. wanneer de TV-box aangaat).
 
@@ -57,7 +58,7 @@ avec Telenet, BASE ou Liberty Global.
 - Les widgets, Siri et le Centre de contrôle utilisent un espace partagé (App Group) sur votre
   appareil pour le jeton, le décodeur choisi, la liste des chaînes et vos favoris.
 - L'Apple Watch transmet les touches à l'app de votre iPhone via la connexion sécurisée d'Apple.
-- Les réglages optionnels Sony Bravia et Homey (adresse IP, clé, URL de webhook) restent sur
+- Les réglages optionnels du téléviseur et de Homey (adresse IP, clé ou association, URL de webhook) restent sur
   votre appareil.
 - Pas de serveurs propres, pas de publicité, pas d'analytics, pas de suivi. Rien n'est envoyé au
   développeur.
@@ -79,7 +80,7 @@ with Telenet, BASE or Liberty Global.
 - Widgets, Siri and Control Centre use a shared container (App Group) on your device for the
   token, the selected box, the channel list and your favourites.
 - The Apple Watch sends key presses to the app on your iPhone over Apple's secure connection.
-- Optional Sony Bravia and Homey settings (IP address, pre-shared key, webhook URL) stay on your
+- Optional TV and Homey settings (IP address, key or pairing, webhook URL) stay on your
   device and are only used to talk to your own TV or Homey.
 - The app has no servers of its own, no ads, no analytics and no tracking. Nothing is sent to
   the developer.

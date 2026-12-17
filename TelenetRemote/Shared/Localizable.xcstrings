@@ -305,6 +305,22 @@
         }
       }
     },
+    "Annuleren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        }
+      }
+    },
     "Apple Watch": {
       "localizations": {
         "en": {
@@ -385,6 +401,22 @@
         }
       }
     },
+    "Bevestig pincode": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm PIN"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmer le code PIN"
+          }
+        }
+      }
+    },
     "CH": {
       "localizations": {
         "en": {
@@ -433,18 +465,50 @@
         }
       }
     },
-    "De TV weigert de sleutel. Controleer de vooraf gedeelde sleutel (PSK).": {
+    "De TV heeft de koppeling geweigerd.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The TV rejects the key. Check the pre-shared key (PSK)."
+            "value": "The TV declined the pairing."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le téléviseur refuse la clé. Vérifiez la clé pré-partagée (PSK)."
+            "value": "Le téléviseur a refusé l'association."
+          }
+        }
+      }
+    },
+    "De TV kon niet aangezet worden. Controleer of 'aanzetten via het netwerk' aan staat op de TV.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The TV couldn't be turned on. Check that 'turn on via network' is enabled on the TV."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le téléviseur n'a pas pu être allumé. Vérifiez que « allumer via le réseau » est activé sur le téléviseur."
+          }
+        }
+      }
+    },
+    "De TV weigert de verbinding. Controleer de sleutel of koppel de TV opnieuw bij Instellingen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The TV refuses the connection. Check the key or pair the TV again in Settings."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le téléviseur refuse la connexion. Vérifiez la clé ou associez à nouveau le téléviseur dans les Réglages."
           }
         }
       }
@@ -609,6 +673,22 @@
         }
       }
     },
+    "Een LG-TV kan niet via het netwerk aangezet worden. Zet hem aan met je TV-box (HDMI-CEC) of de afstandsbediening van de TV.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An LG TV can't be turned on over the network. Turn it on with your TV box (HDMI-CEC) or the TV's own remote."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un téléviseur LG ne peut pas être allumé via le réseau. Allumez-le avec votre décodeur (HDMI-CEC) ou la télécommande du téléviseur."
+          }
+        }
+      }
+    },
     "Een opname plannen doe je met de opnametoets (●) terwijl je naar het programma kijkt, of via de gids op je TV-box.": {
       "localizations": {
         "en": {
@@ -669,6 +749,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun décodeur compatible n'est lié à ce compte."
+          }
+        }
+      }
+    },
+    "Extra's": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options"
           }
         }
       }
@@ -785,6 +881,22 @@
         }
       }
     },
+    "Geen antwoord van de TV. Aanvaard de vraag op je TV-scherm en probeer opnieuw.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No answer from the TV. Accept the request on your TV screen and try again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de réponse du téléviseur. Acceptez la demande sur l'écran du téléviseur et réessayez."
+          }
+        }
+      }
+    },
     "Geen internetverbinding. Controleer je wifi of mobiele data.": {
       "localizations": {
         "en": {
@@ -829,6 +941,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucune chaîne chargée"
+          }
+        }
+      }
+    },
+    "Gekoppeld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paired"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Associé"
+          }
+        }
+      }
+    },
+    "Gekoppeld met je TV.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paired with your TV."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Associé à votre téléviseur."
           }
         }
       }
@@ -929,18 +1073,18 @@
         }
       }
     },
-    "Het volume zit in je tv of soundbar, niet in de TV-box. Heb je een Sony Bravia, stel hem dan in bij Instellingen: dan verschijnen er volumeknoppen.": {
+    "Het volume zit in je tv of soundbar, niet in de TV-box. Zet bij Instellingen → Extra's \"TV bedienen\" aan en kies je merk (Sony, Samsung, LG, Philips of Bang & Olufsen): dan verschijnen er volumeknoppen.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Volume is handled by your TV or soundbar, not the TV box. If you have a Sony Bravia, set it up in Settings and volume buttons will appear."
+            "value": "The volume is controlled by your TV or soundbar, not the TV box. In Settings → Extras, turn on \"TV control\" and choose your brand (Sony, Samsung, LG, Philips or Bang & Olufsen): volume buttons will appear."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le volume est géré par votre téléviseur ou votre barre de son, pas par le décodeur. Si vous avez un Sony Bravia, configurez-le dans Réglages : des boutons de volume apparaîtront."
+            "value": "Le volume est géré par votre téléviseur ou votre barre de son, pas par le décodeur. Dans Réglages → Options, activez « Commande du téléviseur » et choisissez votre marque (Sony, Samsung, LG, Philips ou Bang & Olufsen) : des boutons de volume apparaissent."
           }
         }
       }
@@ -1169,6 +1313,22 @@
         }
       }
     },
+    "Je TV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your TV"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre téléviseur"
+          }
+        }
+      }
+    },
     "Je TV-box staat in diepe stand-by (eco) en is niet verbonden met de cloud van je tv-aanbieder, dus de app kan hem niet aanzetten. Zet hem aan met de gewone afstandsbediening. Wil je hem voortaan ook vanuit de app kunnen aanzetten, kies dan in de instellingen van de TV-box een energiestand waarbij hij verbonden blijft (actieve stand-by).": {
       "localizations": {
         "en": {
@@ -1313,6 +1473,22 @@
         }
       }
     },
+    "Kijk naar je TV en kies Toestaan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look at your TV and choose Allow."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regardez votre téléviseur et choisissez Autoriser."
+          }
+        }
+      }
+    },
     "Klaar": {
       "localizations": {
         "en": {
@@ -1357,6 +1533,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impossible de se connecter à votre décodeur (%@)."
+          }
+        }
+      }
+    },
+    "Koppel eerst je TV bij Instellingen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pair your TV in Settings first."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Associez d'abord votre téléviseur dans les Réglages."
+          }
+        }
+      }
+    },
+    "Koppelen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pair"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Associer"
+          }
+        }
+      }
+    },
+    "Koppeling": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pairing"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Association"
+          }
+        }
+      }
+    },
+    "Koppeling verwijderen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove pairing"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer l'association"
           }
         }
       }
@@ -1441,6 +1681,22 @@
         }
       }
     },
+    "Merk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brand"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marque"
+          }
+        }
+      }
+    },
     "Moet ik op hetzelfde wifi zitten?": {
       "localizations": {
         "en": {
@@ -1473,18 +1729,18 @@
         }
       }
     },
-    "Nee. De app praat met je TV-box via de cloud van je aanbieder, net als \"Bekijk op TV\" in hun eigen app. Enkel de optionele Sony Bravia-bediening werkt alleen op je thuiswifi.": {
+    "Nee. De app praat met je TV-box via de cloud van je aanbieder, net als \"Bekijk op TV\" in hun eigen app. Enkel de optionele bediening van je tv (Sony, Samsung, LG, Philips of Bang & Olufsen) werkt alleen op je thuiswifi.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No. The app talks to your TV box through your provider's cloud, just like \"Watch on TV\" in their own app. Only the optional Sony Bravia control requires your home Wi-Fi."
+            "value": "No. The app talks to your TV box through your provider's cloud, just like \"Watch on TV\" in their own app. Only the optional TV control (Sony, Samsung, LG, Philips or Bang & Olufsen) requires your home Wi-Fi."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non. L'app communique avec votre décodeur via le cloud de votre opérateur, comme « Regarder sur la TV » dans leur propre app. Seul le contrôle Sony Bravia optionnel nécessite votre Wi-Fi domestique."
+            "value": "Non. L'app communique avec votre décodeur via le cloud de votre opérateur, comme « Regarder sur la TV » dans leur propre app. Seule la commande optionnelle du téléviseur (Sony, Samsung, LG, Philips ou Bang & Olufsen) nécessite le Wi-Fi de la maison."
           }
         }
       }
@@ -1713,18 +1969,18 @@
         }
       }
     },
-    "Op de TV: Instellingen → Netwerk → Thuisnetwerk → IP-besturing. Kies bij Authenticatie \"Normaal en vooraf gedeelde sleutel\", vul een sleutel in en zet \"Op afstand starten\" aan. Werkt alleen als je iPhone op je thuiswifi zit. Geef de TV in je router liefst een vast IP-adres.": {
+    "Op de TV: Instellingen → Netwerk → Thuisnetwerk → IP-besturing. Kies bij Authenticatie \"Normaal en vooraf gedeelde sleutel\", vul een sleutel in en zet \"Op afstand starten\" aan.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "On the TV: Settings → Network → Home network → IP control. Under Authentication choose \"Normal and Pre-Shared Key\", enter a key and turn on \"Remote start\". Only works when your iPhone is on your home Wi-Fi. Ideally give the TV a fixed IP address in your router."
+            "value": "On the TV: Settings → Network → Home network → IP control. Set Authentication to \"Normal and Pre-Shared Key\", enter a key and turn on \"Remote start\"."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sur le téléviseur : Réglages → Réseau → Réseau domestique → Contrôle IP. Sous Authentification, choisissez « Normale et clé pré-partagée », saisissez une clé et activez « Démarrage à distance ». Fonctionne uniquement si votre iPhone est sur votre Wi-Fi domestique. Donnez de préférence une adresse IP fixe au téléviseur dans votre routeur."
+            "value": "Sur le téléviseur : Paramètres → Réseau → Réseau domestique → Contrôle IP. Choisissez « Normal et clé prépartagée » comme authentification, saisissez une clé et activez « Démarrage à distance »."
           }
         }
       }
@@ -1885,6 +2141,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Met en pause ou reprend la lecture sur le décodeur."
+          }
+        }
+      }
+    },
+    "Pincode van het TV-scherm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PIN shown on the TV"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code PIN affiché sur le téléviseur"
           }
         }
       }
@@ -2065,22 +2337,6 @@
         }
       }
     },
-    "Sony Bravia-TV": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sony Bravia TV"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Téléviseur Sony Bravia"
-          }
-        }
-      }
-    },
     "Speelt af op %@": {
       "localizations": {
         "en": {
@@ -2225,18 +2481,34 @@
         }
       }
     },
-    "TV niet bereikbaar. Zit je iPhone op je thuiswifi en staat 'Op afstand starten' aan op de TV?": {
+    "TV bedienen": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "TV not reachable. Is your iPhone on your home Wi-Fi and is 'Remote start' turned on on the TV?"
+            "value": "TV control"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Téléviseur injoignable. Votre iPhone est-il sur votre Wi-Fi domestique et « Démarrage à distance » est-il activé sur le téléviseur ?"
+            "value": "Commande du téléviseur"
+          }
+        }
+      }
+    },
+    "TV niet bereikbaar. Zit je iPhone op je thuiswifi en klopt het IP-adres?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV not reachable. Is your iPhone on your home Wi-Fi and is the IP address correct?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléviseur injoignable. Votre iPhone est-il sur le Wi-Fi de la maison et l'adresse IP est-elle correcte ?"
           }
         }
       }
@@ -2769,6 +3041,70 @@
         }
       }
     },
+    "Voor BeoVision-TV's met de BeoPlay-netwerkbediening (bv. BeoVision Eclipse, Contour en Horizon). Er is geen koppeling nodig.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For BeoVision TVs with BeoPlay network control (e.g. BeoVision Eclipse, Contour and Horizon). No pairing needed."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour les téléviseurs BeoVision avec la commande réseau BeoPlay (p. ex. BeoVision Eclipse, Contour et Horizon). Aucune association n'est nécessaire."
+          }
+        }
+      }
+    },
+    "Voor LG-TV's met webOS. Zet op de TV \"Inschakelen via Wi-Fi\" of \"LG Connect Apps\" aan. Tik daarna op Koppelen en aanvaard de vraag op je TV. Een LG-TV kan de app uitzetten maar niet aanzetten: hij gaat meestal mee aan met je TV-box via HDMI-CEC (SIMPLINK).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For LG TVs with webOS. On the TV, turn on \"Turn on via Wi-Fi\" or \"LG Connect Apps\". Then tap Pair and accept the request on your TV. The app can turn an LG TV off but not on: it usually turns on together with your TV box via HDMI-CEC (SIMPLINK)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour les téléviseurs LG sous webOS. Sur le téléviseur, activez « Allumer via Wi-Fi » ou « LG Connect Apps ». Touchez ensuite Associer et acceptez la demande sur le téléviseur. L'app peut éteindre un téléviseur LG mais pas l'allumer : il s'allume généralement avec votre décodeur via HDMI-CEC (SIMPLINK)."
+          }
+        }
+      }
+    },
+    "Voor Philips Android TV's en oudere Philips Smart TV's. Tik op Koppelen: de TV toont een pincode die je hier invult.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For Philips Android TVs and older Philips Smart TVs. Tap Pair: the TV shows a PIN that you enter here."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour les téléviseurs Philips Android TV et les anciens Smart TV Philips. Touchez Associer : le téléviseur affiche un code PIN à saisir ici."
+          }
+        }
+      }
+    },
+    "Voor Samsung Smart TV's vanaf 2016. Zet op de TV bij Algemeen → Netwerk → Expertinstellingen \"IP-afstandsbediening\" en \"Inschakelen met mobiel\" aan. Tik daarna op Koppelen en kies Toestaan op je TV.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For Samsung Smart TVs from 2016 onwards. On the TV, under General → Network → Expert Settings, turn on \"IP Remote\" and \"Power On with Mobile\". Then tap Pair and choose Allow on your TV."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour les Smart TV Samsung à partir de 2016. Sur le téléviseur, dans Général → Réseau → Paramètres experts, activez « Télécommande IP » et « Allumer avec un mobile ». Touchez ensuite Associer et choisissez Autoriser sur le téléviseur."
+          }
+        }
+      }
+    },
     "Vooraf gedeelde sleutel (PSK)": {
       "localizations": {
         "en": {
@@ -2817,6 +3153,22 @@
         }
       }
     },
+    "Vul de pincode in die op je TV verschijnt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the PIN shown on your TV."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez le code PIN affiché sur votre téléviseur."
+          }
+        }
+      }
+    },
     "Vul eerst een geldige Homey-webhook-URL in (https://…).": {
       "localizations": {
         "en": {
@@ -2833,18 +3185,18 @@
         }
       }
     },
-    "Vul het IP-adres en de sleutel van je TV in bij Instellingen.": {
+    "Vul het IP-adres van je TV in bij Instellingen.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter your TV's IP address and key in Settings."
+            "value": "Enter your TV's IP address in Settings."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saisissez l'adresse IP et la clé de votre téléviseur dans Réglages."
+            "value": "Saisissez l'adresse IP de votre téléviseur dans les Réglages."
           }
         }
       }
@@ -2877,6 +3229,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quels décodeurs fonctionnent avec l'app ?"
+          }
+        }
+      }
+    },
+    "Werkt alleen als je iPhone op je thuiswifi zit. Geef de TV in je router liefst een vast IP-adres.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only works when your iPhone is on your home Wi-Fi. Preferably give the TV a fixed IP address in your router."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonctionne uniquement lorsque votre iPhone est connecté au Wi-Fi de la maison. Donnez de préférence une adresse IP fixe au téléviseur dans votre routeur."
           }
         }
       }
@@ -3117,6 +3485,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mettre ${channel}"
+          }
+        }
+      }
+    },
+    "Zet enkel aan wat je thuis hebt. Met TV bedienen krijg je knoppen voor aan/uit en het volume van je tv; Homey start een flow wanneer je TV-box aangaat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only turn on what you have at home. TV control adds buttons for your TV's power and volume; Homey starts a flow when your TV box turns on."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N'activez que ce que vous avez chez vous. Commande du téléviseur ajoute des boutons pour allumer votre téléviseur et régler le volume ; Homey lance un flow quand votre décodeur s'allume."
           }
         }
       }

@@ -20,7 +20,7 @@ PARTOUT
 
 EN PLUS
 • Plusieurs décodeurs dans la maison
-• En option : allumage et volume d'un téléviseur Sony Bravia, et lancement d'un flow Homey quand le décodeur s'allume
+• En option : allumage et volume de votre téléviseur (Sony, Samsung, LG, Philips, Bang & Olufsen), et lancement d'un flow Homey quand le décodeur s'allume
 • Essayez tout d'abord en mode démo, sans compte
 
 CONFIGURATION REQUISE

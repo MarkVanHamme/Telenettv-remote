@@ -20,7 +20,7 @@ CONTROL FROM ANYWHERE
 
 EXTRAS
 • Multiple TV boxes in one home
-• Optional: Sony Bravia TV power and volume, and starting a Homey flow when the box turns on
+• Optional: power and volume of your TV (Sony, Samsung, LG, Philips, Bang & Olufsen), and starting a Homey flow when the box turns on
 • Try everything first in demo mode, no account needed
 
 REQUIREMENTS

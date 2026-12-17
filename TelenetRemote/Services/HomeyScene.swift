@@ -6,11 +6,23 @@ import Foundation
 /// In Homey: maak een flow met als trigger "Webhook event … has been received"
 /// (Logica) en plak de URL `https://webhook.homey.app/<homey-id>/<event>` in de app.
 enum HomeyScene {
+    /// Homey-koppeling aan of uit (Instellingen → Extra's).
+    static let integrationKey = "homey.enabled"
     static let enabledKey = "homey.cosyEnabled"
     static let webhookKey = "homey.webhookURL"
     static let boxKey = "homey.cosyBoxId"
 
-    static var isEnabled: Bool { UserDefaults.standard.bool(forKey: enabledKey) }
+    static var isEnabled: Bool {
+        UserDefaults.standard.bool(forKey: integrationKey) && UserDefaults.standard.bool(forKey: enabledKey)
+    }
+
+    /// Wie Homey al had ingesteld vóór er een aan/uit-schakelaar was, houdt hem aan.
+    static func migrate() {
+        let defaults = UserDefaults.standard
+        guard defaults.object(forKey: integrationKey) == nil else { return }
+        let webhook = defaults.string(forKey: webhookKey) ?? ""
+        defaults.set(defaults.bool(forKey: enabledKey) || !webhook.isEmpty, forKey: integrationKey)
+    }
     static var boxId: String? { UserDefaults.standard.string(forKey: boxKey) }
 
     static var webhookURL: URL? {

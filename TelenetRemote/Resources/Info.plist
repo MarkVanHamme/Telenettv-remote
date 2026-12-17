@@ -26,7 +26,7 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Om je Sony Bravia-TV aan te zetten en het volume te regelen via je thuisnetwerk.</string>
+	<string>Om je tv aan te zetten en het volume te regelen via je thuisnetwerk.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>

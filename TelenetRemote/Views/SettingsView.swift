@@ -2,12 +2,14 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject var remote: RemoteController
-    @EnvironmentObject var bravia: BraviaController
+    @EnvironmentObject var tv: TVController
     @Environment(\.dismiss) private var dismiss
     @AppStorage("hapticsEnabled") private var hapticsEnabled = true
     @State private var confirmLogout = false
-    @State private var braviaTestResult: String?
-    @State private var testingBravia = false
+    @State private var tvResult: String?
+    @State private var testingTV = false
+    @State private var pin = ""
+    @AppStorage(HomeyScene.integrationKey) private var homeyIntegration = false
     @AppStorage(HomeyScene.enabledKey) private var homeyEnabled = false
     @AppStorage(HomeyScene.webhookKey) private var homeyWebhook = ""
     @AppStorage(HomeyScene.boxKey) private var homeyBoxId = ""
@@ -60,79 +62,57 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    TextField("IP-adres, bv. 192.168.1.50", text: $bravia.host)
-                        .keyboardType(.numbersAndPunctuation)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                    SecureField("Vooraf gedeelde sleutel (PSK)", text: $bravia.psk)
-                    Picker("Ingang van de TV-box", selection: $bravia.hdmiPort) {
-                        Text("Niet wijzigen").tag(0)
-                        ForEach(1...4, id: \.self) { Text(verbatim: "HDMI \($0)").tag($0) }
-                    }
-                    Button {
-                        testingBravia = true
-                        Task {
-                            braviaTestResult = await bravia.testConnection()
-                            testingBravia = false
-                        }
-                    } label: {
-                        HStack {
-                            Text("Test verbinding")
-                            if testingBravia { Spacer(); ProgressView() }
-                        }
-                    }
-                    .disabled(!bravia.isConfigured || testingBravia)
-                    if let braviaTestResult {
-                        Text(braviaTestResult).font(.footnote).foregroundStyle(.secondary)
-                    }
+                    Toggle("TV bedienen", isOn: $tv.enabled)
+                    Toggle("Homey", isOn: $homeyIntegration)
                 } header: {
-                    Text("Sony Bravia-TV")
+                    Text("Extra's")
                 } footer: {
-                    Text("""
-                    Op de TV: Instellingen → Netwerk → Thuisnetwerk → IP-besturing. Kies bij \
-                    Authenticatie "Normaal en vooraf gedeelde sleutel", vul een sleutel in en zet \
-                    "Op afstand starten" aan. Werkt alleen als je iPhone op je thuiswifi zit. \
-                    Geef de TV in je router liefst een vast IP-adres.
-                    """)
+                    Text("Zet enkel aan wat je thuis hebt. Met TV bedienen krijg je knoppen voor aan/uit en het volume van je tv; Homey start een flow wanneer je TV-box aangaat.")
                 }
 
-                Section {
-                    Toggle("Cosy verlichting bij aanzetten", isOn: $homeyEnabled)
-                    if homeyEnabled {
-                        Picker("TV-box", selection: $homeyBoxId) {
-                            Text("Geselecteerde box").tag("")
-                            ForEach(remote.boxes) { box in Text(box.name).tag(box.id) }
-                        }
-                        TextField("https://webhook.homey.app/…", text: $homeyWebhook, axis: .vertical)
-                            .keyboardType(.URL)
-                            .textInputAutocapitalization(.never)
-                            .autocorrectionDisabled()
-                            .font(.footnote)
-                        Button {
-                            testingHomey = true
-                            Task {
-                                homeyTestResult = await HomeyScene.trigger(tag: "test")
-                                testingHomey = false
+                if tv.enabled {
+                    tvSection
+                }
+
+                if homeyIntegration {
+                    Section {
+                        Toggle("Cosy verlichting bij aanzetten", isOn: $homeyEnabled)
+                        if homeyEnabled {
+                            Picker("TV-box", selection: $homeyBoxId) {
+                                Text("Geselecteerde box").tag("")
+                                ForEach(remote.boxes) { box in Text(box.name).tag(box.id) }
                             }
-                        } label: {
-                            HStack {
-                                Text("Test nu")
-                                if testingHomey { Spacer(); ProgressView() }
+                            TextField("https://webhook.homey.app/…", text: $homeyWebhook, axis: .vertical)
+                                .keyboardType(.URL)
+                                .textInputAutocapitalization(.never)
+                                .autocorrectionDisabled()
+                                .font(.footnote)
+                            Button {
+                                testingHomey = true
+                                Task {
+                                    homeyTestResult = await HomeyScene.trigger(tag: "test")
+                                    testingHomey = false
+                                }
+                            } label: {
+                                HStack {
+                                    Text("Test nu")
+                                    if testingHomey { Spacer(); ProgressView() }
+                                }
+                            }
+                            .disabled(homeyWebhook.isEmpty || testingHomey)
+                            if let homeyTestResult {
+                                Text(homeyTestResult).font(.footnote).foregroundStyle(.secondary)
                             }
                         }
-                        .disabled(homeyWebhook.isEmpty || testingHomey)
-                        if let homeyTestResult {
-                            Text(homeyTestResult).font(.footnote).foregroundStyle(.secondary)
-                        }
+                    } header: {
+                        Text("Homey")
+                    } footer: {
+                        Text("""
+                        Wanneer de gekozen TV-box aangaat (van stand-by naar aan), start de app je \
+                        Homey-flow via een webhook — bv. spots op 20% en de Hue-lampen aan. Werkt \
+                        terwijl de app open is, ook als je de box met de gewone afstandsbediening aanzet.
+                        """)
                     }
-                } header: {
-                    Text("Homey")
-                } footer: {
-                    Text("""
-                    Wanneer de gekozen TV-box aangaat (van stand-by naar aan), start de app je \
-                    Homey-flow via een webhook — bv. spots op 20% en de Hue-lampen aan. Werkt \
-                    terwijl de app open is, ook als je de box met de gewone afstandsbediening aanzet.
-                    """)
                 }
 
                 Section {
@@ -170,6 +150,102 @@ struct SettingsView: View {
                     dismiss()
                     remote.logout()
                 }
+            }
+        }
+    }
+
+    // MARK: - TV
+
+    @ViewBuilder
+    private var tvSection: some View {
+        Section {
+            Picker("Merk", selection: $tv.brand) {
+                ForEach(TVBrand.allCases) { brand in
+                    Text(verbatim: brand.displayName).tag(brand)
+                }
+            }
+            TextField("IP-adres, bv. 192.168.1.50", text: $tv.host)
+                .keyboardType(.numbersAndPunctuation)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+
+            switch tv.brand.pairing {
+            case .psk:
+                SecureField("Vooraf gedeelde sleutel (PSK)", text: $tv.psk)
+            case .prompt, .pin:
+                pairingRows
+            case .none:
+                EmptyView()
+            }
+
+            if tv.brand == .sony {
+                Picker("Ingang van de TV-box", selection: $tv.hdmiPort) {
+                    Text("Niet wijzigen").tag(0)
+                    ForEach(1...4, id: \.self) { Text(verbatim: "HDMI \($0)").tag($0) }
+                }
+            }
+
+            Button {
+                testingTV = true
+                Task {
+                    tvResult = await tv.testConnection()
+                    testingTV = false
+                }
+            } label: {
+                HStack {
+                    Text("Test verbinding")
+                    if testingTV { Spacer(); ProgressView() }
+                }
+            }
+            .disabled(!tv.isConfigured || testingTV)
+
+            if let tvResult {
+                Text(tvResult).font(.footnote).foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("Je TV")
+        } footer: {
+            Text(verbatim: tv.brand.setupHint + " " + String(localized: "Werkt alleen als je iPhone op je thuiswifi zit. Geef de TV in je router liefst een vast IP-adres."))
+        }
+        .onChange(of: tv.brand) { _, _ in
+            tvResult = nil
+            pin = ""
+        }
+    }
+
+    @ViewBuilder
+    private var pairingRows: some View {
+        if tv.philipsPairing != nil {
+            TextField("Pincode van het TV-scherm", text: $pin)
+                .keyboardType(.numberPad)
+            Button {
+                Task { tvResult = await tv.finishPairing(pin: pin); pin = "" }
+            } label: {
+                HStack {
+                    Text("Bevestig pincode")
+                    if tv.isPairing { Spacer(); ProgressView() }
+                }
+            }
+            .disabled(pin.isEmpty || tv.isPairing)
+            Button("Annuleren", role: .cancel) { tv.cancelPairing(); tvResult = nil }
+        } else if tv.isPaired {
+            LabeledContent("Koppeling", value: String(localized: "Gekoppeld"))
+            Button("Koppeling verwijderen", role: .destructive) {
+                tv.unpair()
+                tvResult = nil
+            }
+        } else {
+            Button {
+                Task { tvResult = await tv.pair() }
+            } label: {
+                HStack {
+                    Text("Koppelen")
+                    if tv.isPairing { Spacer(); ProgressView() }
+                }
+            }
+            .disabled(!tv.hasHost || tv.isPairing)
+            if tv.isPairing, tv.brand.pairing == .prompt {
+                Text("Kijk naar je TV en kies Toestaan.").font(.footnote).foregroundStyle(.secondary)
             }
         }
     }

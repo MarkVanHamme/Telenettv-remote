@@ -30,19 +30,19 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Om je Sony Bravia-TV aan te zetten en het volume te regelen via je thuisnetwerk."
+            "value": "Om je tv aan te zetten en het volume te regelen via je thuisnetwerk."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To turn on your Sony Bravia TV and control its volume over your home network."
+            "value": "To turn on your TV and control its volume over your home network."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pour allumer votre téléviseur Sony Bravia et régler le volume via votre réseau domestique."
+            "value": "Pour allumer votre téléviseur et régler le volume via votre réseau domestique."
           }
         }
       }

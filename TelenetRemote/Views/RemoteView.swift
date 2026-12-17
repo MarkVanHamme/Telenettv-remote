@@ -2,7 +2,7 @@ import SwiftUI
 
 struct RemoteView: View {
     @EnvironmentObject var remote: RemoteController
-    @EnvironmentObject var bravia: BraviaController
+    @EnvironmentObject var tv: TVController
     @AppStorage("useTouchpad") private var useTouchpad = false
     @State private var showNumbers = false
     @State private var showChannels = false
@@ -16,8 +16,8 @@ struct RemoteView: View {
 
                     FavoritesRow()
 
-                    if bravia.isConfigured {
-                        BraviaRow()
+                    if tv.isConfigured {
+                        TVRow()
                     }
 
                     // Bovenste rij: aan/uit, terug, menu

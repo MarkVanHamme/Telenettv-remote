@@ -16,7 +16,7 @@ struct HelpView: View {
         Item(question: "Het aanmelden lukt niet",
              answer: "Probeer eerst opnieuw met een goede internetverbinding. Lukt het nog niet, gebruik dan \"Token handmatig invoeren\": meld je op je computer aan op de website van je aanbieder, open de ontwikkelaarstools (tabblad Netwerk), zoek het verzoek \"authorization/refresh\" en kopieer de waarde van \"refreshToken\"."),
         Item(question: "Moet ik op hetzelfde wifi zitten?",
-             answer: "Nee. De app praat met je TV-box via de cloud van je aanbieder, net als \"Bekijk op TV\" in hun eigen app. Enkel de optionele Sony Bravia-bediening werkt alleen op je thuiswifi."),
+             answer: "Nee. De app praat met je TV-box via de cloud van je aanbieder, net als \"Bekijk op TV\" in hun eigen app. Enkel de optionele bediening van je tv (Sony, Samsung, LG, Philips of Bang & Olufsen) werkt alleen op je thuiswifi."),
     ]
 
     private let use: [Item] = [
@@ -25,7 +25,7 @@ struct HelpView: View {
         Item(question: "Toetsen reageren traag of niet",
              answer: "Kijk bovenaan of het bolletje groen is. Is het grijs, dan is de verbinding weg: ga naar Instellingen en tik op \"Opnieuw verbinden\". Een trage mobiele verbinding kan ook vertraging geven."),
         Item(question: "Kan ik het volume regelen?",
-             answer: "Het volume zit in je tv of soundbar, niet in de TV-box. Heb je een Sony Bravia, stel hem dan in bij Instellingen: dan verschijnen er volumeknoppen."),
+             answer: "Het volume zit in je tv of soundbar, niet in de TV-box. Zet bij Instellingen → Extra's \"TV bedienen\" aan en kies je merk (Sony, Samsung, LG, Philips of Bang & Olufsen): dan verschijnen er volumeknoppen."),
         Item(question: "Favorieten",
              answer: "Veeg in de gids of de zenderlijst over een zender om hem aan je favorieten toe te voegen. Favorieten verschijnen bovenaan de bediening, in de widget, op je Apple Watch en bij Siri."),
         Item(question: "Opnames",
