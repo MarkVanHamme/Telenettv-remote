@@ -381,10 +381,10 @@ actor HorizonAPI {
             let type = (r["type"] as? String ?? "single").lowercased()
             let episode = r["mostRelevantEpisode"] as? [String: Any]
             let season = (r["seasonNumber"] as? Int)
-            let number = (r["episodeNumber"] as? Int)
+            let episodeNumber = (r["episodeNumber"] as? Int)
             var subtitle = r["episodeTitle"] as? String
-            if subtitle == nil, let season, let number {
-                subtitle = "S\(season) E\(number)"
+            if subtitle == nil, let season, let episodeNumber {
+                subtitle = "S\(season) E\(episodeNumber)"
             }
             return Recording(
                 id: id,
@@ -394,8 +394,8 @@ actor HorizonAPI {
                 posterURL: ((r["poster"] as? [String: Any])?["url"] as? String).flatMap(URL.init(string:)),
                 state: Recording.State(rawValue: (r["recordingState"] as? String ?? "").lowercased()) ?? .unknown,
                 kind: Recording.Kind(rawValue: type) ?? .single,
-                start: date(r["startTime"]) ?? date(episode?["startTime"]),
-                duration: number(r["duration"]),
+                start: Self.date(r["startTime"]) ?? Self.date(episode?["startTime"]),
+                duration: Self.number(r["duration"]),
                 showId: r["showId"] as? String,
                 episodeCount: r["noOfEpisodes"] as? Int
             )
