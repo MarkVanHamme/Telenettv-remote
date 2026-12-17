@@ -19,7 +19,9 @@ def main() -> int:
     for build in builds["data"]:
         a = build["attributes"]
         rel = build["relationships"]
-        detail = included.get(("buildBetaDetails", (rel["buildBetaDetail"].get("data") or {}).get("id")), {})
+        detail = included.get(("buildBetaDetails", (rel["buildBetaDetail"].get("data") or {}).get("id")))
+        if detail is None:
+            detail = call("GET", f"/builds/{build['id']}/buildBetaDetail")["data"]["attributes"]
         version = included.get(("preReleaseVersions", (rel["preReleaseVersion"].get("data") or {}).get("id")), {})
         print(f"Build {version.get('version', '?')} ({a['version']}): verwerking={a['processingState']}, "
               f"geüpload={a['uploadedDate']}, verlopen={a['expired']}, "
