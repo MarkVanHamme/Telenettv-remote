@@ -1,0 +1,34 @@
+name: TestFlight extern indienen
+
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: "Buildnummer"
+        required: true
+      group:
+        description: "Naam van de externe testgroep"
+        required: true
+        default: "External ITS"
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      BUILD_NUMBER: ${{ inputs.build }}
+      GROUP_NAME: ${{ inputs.group }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet "pyjwt[crypto]"
+      - name: Toevoegen en indienen
+        run: |
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey.p8"
+          ASC_KEY_PATH="$RUNNER_TEMP/asc/AuthKey.p8" python testflight/submit_external.py
+          rm -rf "$RUNNER_TEMP/asc"
